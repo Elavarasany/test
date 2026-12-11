@@ -186,8 +186,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col sm:items-end gap-gutter-xs shrink-0">
             <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-light-secondary">POS SALES RECEIPT</span>
-            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">NMK/2026-27/000013</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">11 Dec 2026, 3:41 pm</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">NMK/2026-27/000002</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 Dec 2026, 11:21 pm</span>
           </div>
         </header>
 
@@ -199,7 +199,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer</span>
               </dt>
               <dd>
-                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Elavarasan D</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">elavarasan</span>
               </dd>
             </div>
             <div class="flex flex-col gap-gutter-xs">
@@ -229,7 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </dl>
         </section>
 
-        <!-- Line Items Table (Middle area expands naturally for more products & prescription) -->
+        <!-- Line Items Table (with Lens Coating details inside Item) -->
         <section aria-label="Line items" class="pt-gutter-xs">
           <!-- COMPONENT: table-standard -->
           <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
@@ -254,18 +254,90 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <tr>
                   <td class="py-gutter-md pr-gutter-md">
                     <div class="flex flex-col gap-gutter-xs">
-                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">ghost</span>
-                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Medium / blue</span>
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Ray-Ban</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Medium / black · <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">NMK-3-LARGE-BLUE-1796972166696</span></span>
+                      <div class="inline-flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant bg-accent px-gutter-sm py-gutter-xs rounded-sm">Coating: <strong class="font-title text-light-on-surface">mass</strong> · Lens Brand: <strong class="font-title text-light-on-surface">loos</strong> · <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹1,500.00</span></span>
+                      </div>
                     </div>
                   </td>
                   <td class="py-gutter-md px-gutter-md text-right tabular-nums align-top">
                     <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">1</span>
                   </td>
                   <td class="py-gutter-md px-gutter-md text-right tabular-nums align-top">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">₹199.00</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">₹3,499.00</span>
                   </td>
                   <td class="py-gutter-md pl-gutter-md text-right tabular-nums align-top">
-                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">₹199.00</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">₹3,499.00</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Power Details -->
+        <section aria-label="Power details" class="pt-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Power details</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary bg-accent px-gutter-sm py-gutter-xs rounded-sm">Single Vision</span>
+          </div>
+
+          <!-- COMPONENT: table-compact -->
+          <div data-component-id="table-compact" data-component-type="table" data-component-variant="compact" class="w-full border border-light-outline-variant rounded-sm overflow-hidden">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-accent border-b border-light-outline-variant">
+                  <th scope="col" class="py-gutter-sm px-gutter-md uppercase text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">EYE</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md uppercase text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">SPH</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md uppercase text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">CYL</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md uppercase text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">AXIS</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md uppercase text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">ADD</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">RIGHT (OD)</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">-1.00</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">-0.25</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">50</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">—</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">LEFT (OS)</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">-1.00</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">-0.25</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">50</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">—</span>
                   </td>
                 </tr>
               </tbody>
@@ -285,11 +357,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Payment details</h2>
             <div class="flex items-center justify-between gap-gutter-md">
               <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">CASH</span>
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹199.00</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹3,499.00</span>
             </div>
             <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs border-t border-light-outline-variant">
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Paid now</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹199.00</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹3,499.00</span>
             </div>
           </div>
 
@@ -297,7 +369,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-gutter-sm">
             <div class="flex items-baseline justify-between gap-gutter-md">
               <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Subtotal</span>
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹199.00</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹3,499.00</span>
             </div>
             <div class="flex items-baseline justify-between gap-gutter-md pb-gutter-sm border-b border-light-primary">
               <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Discount</span>
@@ -305,7 +377,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="flex items-baseline justify-between gap-gutter-md pt-gutter-xs">
               <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Grand total</span>
-              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-primary tabular-nums">₹199.00</span>
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-primary tabular-nums">₹3,499.00</span>
             </div>
           </div>
 
