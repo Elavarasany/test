@@ -1,595 +1,177 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Current Bill POS (18:10 Compact) — NMK Opticals</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'success': '#047857',
-        'on-success': '#FFFFFF',
-        'success-container': '#ECFDF5',
-        'on-success-container': '#065F46',
-        'success-border': '#BBF7D0',
-        'warning': '#B45309',
-        'on-warning': '#FFFFFF',
-        'warning-container': '#FFFBEB',
-        'on-warning-container': '#78350F',
-        'warning-border': '#FDE68A',
-        'info-container': '#F8FAFC',
-        'on-info-container': '#1E293B',
-        'info-border': '#CBD5E1',
-        'light-primary': '#0F172A',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#1E293B',
-        'light-on-primary-container': '#F8FAFC',
-        'light-secondary': '#475569',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#F1F5F9',
-        'light-on-secondary-container': '#334155',
-        'light-error': '#DC2626',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FEF2F2',
-        'light-on-error-container': '#991B1B',
-        'light-error-border': '#FECACA',
-        'light-background': '#F1F5F9',
-        'light-on-background': '#0F172A',
-        'light-surface': '#FFFFFF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F8FAFC',
-        'light-surface-container': '#F1F5F9',
-        'light-surface-container-high': '#E2E8F0',
-        'light-on-surface': '#0F172A',
-        'light-on-surface-variant': '#64748B',
-        'light-outline': '#94A3B8',
-        'light-outline-variant': '#E2E8F0',
-        'dark-primary': '#BEC6E0',
-        'dark-on-primary': '#131B2E',
-        'dark-primary-container': '#1E293B',
-        'dark-on-primary-container': '#E2E8F0',
-        'dark-secondary': '#94A3B8',
-        'dark-on-secondary': '#0F172A',
-        'dark-secondary-container': '#334155',
-        'dark-on-secondary-container': '#E2E8F0',
-        'dark-error': '#FCA5A5',
-        'dark-on-error': '#450A0A',
-        'dark-error-container': '#7F1D1D',
-        'dark-on-error-container': '#FECACA',
-        'dark-error-border': '#991B1B',
-        'dark-background': '#0F172A',
-        'dark-on-background': '#F8FAFC',
-        'dark-surface': '#1E293B',
-        'dark-surface-container-lowest': '#0F172A',
-        'dark-surface-container-low': '#1E293B',
-        'dark-surface-container': '#334155',
-        'dark-surface-container-high': '#475569',
-        'dark-on-surface': '#F8FAFC',
-        'dark-on-surface-variant': '#94A3B8',
-        'dark-outline': '#64748B',
-        'dark-outline-variant': '#334155',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '8px',
-        'md': '10px',
-        'lg': '12px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '12px',
-        'gutter-lg': '16px',
-        'gutter-xl': '20px',
-        'panel-pad': '14px',
-      },
-      fontFamily: {
-        'headline': ['"Mulish"', 'sans-serif'],
-        'title': ['"Radio Canada Big"', 'sans-serif'],
-        'body': ['"Radio Canada Big"', 'sans-serif'],
-        'label': ['"Radio Canada Big"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '800' }],
-        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '700' }],
-        'title-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-md': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['10px', { lineHeight: '13px', letterSpacing: '0.1px', fontWeight: '500' }],
-        'mono-sm': ['10px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '100ms',
-        'surface-enter': '180ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
+  <title>NMK Opticals — POS Sales Receipt</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              DEFAULT: '#0F172A',
+              secondary: '#334155',
+              muted: '#475569',
+            },
+            panel: '#F1F5F9',
+            badge: '#E2E8F0',
+            line: '#E2E8F0',
+          }
+        }
+      }
     }
-    [hidden] { display: none !important; }
-    .pos-scroll::-webkit-scrollbar { width: 6px; }
-    .pos-scroll::-webkit-scrollbar-track { background: transparent; }
-    .pos-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
-  </style>
+  </script>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <!-- Full-Screen Compact 18:10 POS Layout -->
-  <main class="min-h-[1024px] w-full bg-light-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-white text-ink font-sans antialiased">
+  <div class="min-h-[1024px] max-w-[768px] mx-auto px-8 py-8 flex flex-col justify-between bg-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <!-- Header: Centered SALES INVOICE title + Compact Logo, Store Details & Receipt Meta -->
+      <header class="pb-3.5 border-b border-line">
+        <p class="text-center text-[11px] font-bold uppercase tracking-widest text-ink leading-none mb-3">
+          SALES INVOICE
+        </p>
 
-    <!-- Top Header -->
-    <header class="flex items-center justify-between px-gutter-lg py-gutter-xs border-b border-light-outline-variant bg-light-surface shrink-0">
-      <div class="flex items-center gap-gutter-sm">
-        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Current bill</h1>
-        <!-- COMPONENT: badge-numeric -->
-        <span id="bill-item-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-success-border">
-          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">2</span>
-        </span>
-      </div>
+        <div class="flex items-start justify-between gap-5">
+          <div class="flex items-stretch gap-4">
+            <!-- Brand Logo Mark (Original, compact h-16 matching details height) -->
+            <div class="shrink-0 h-16">
+              <img src="data:image/png;base64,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tVWrslT3DwwtW/Hs3Pnzb7v9rtvuuEN4wT33/enFla8t2G3XK6++9g9/uP3AAw5ZvfqdW279wwEH7qs0MoPf/e4Pt91xJxfew48+Mm3azGUrnrvk0u/PmjsXlniev7Fv4Oqrr+7sHl2LGr/5zY3lcmVt77rf33bbc8++MH36jDFjx33lq1+bNm3G26tXd3R25guFa665hnO+fNkzL7z4/JSJk4UnVKbCMNgC649tDets276x1dbWHnSAdK318PDwww8//OqqN07/3NkLF+2zx54LDJBmauXKlVEUueD8ho39s2bPPe74j6x8bdWNN9283wEHHnX0Mes39O1/wEF7LVzUiJKlTy979fV1L7z0yhtvvhVn2ZurVxPO33rnncFq9Utf/vrkadPmzN8OjA0MD4+fMGnS5KnljsrOu+6ydt36n1551TPPLO/q6ilX8nfceffhixefd/75lCLT+i9PPvnTq6664cZb3169JpVKGgQ+32vvfTb2D2zsH9AGSx55bPuddlLWvvHmW2t6N951973DtcbxHzlx+x12env1mjffWr3y1VV33n3P+AmT9tv/gI+cdNIvrvslZRiu1R94cMlPr/xZ7/oNG/r6LcAYBoaqy599btz4iYcfsfjDJ5yUyxfWrl/fPzQ0ecrU6TNnTZ0xg1J6/wMP3fi7m1e+8tqqVa9r4KhjjrEgnd2jZs6eHRYKmVbjJ0zYbtacGTNnDQ3Xnn322SOOOGLs2LE33HDDihUrhBDvXxf9b7d/ghG0UdttkaRyuTx69Oi77777iSeeGBwcZMDzz7/66//51fHHfWjypAmvr3p1aDDK54I7/njbt877xuuvv7548eJxE0ZPGFup1oZGdefz+XySJEufePKOO/74zDPLgnyuVqt1dHRs2NifSb30qWfuvOueTGptEATBm2+++dprrz333HMvvfDi9Knjdpg/77FHlmy//fb77LPw4YcfX7169ac+eXJfX9+zL75hNGbNmnXqqadeccUVjzzyCAApkWS2XPLy+fzll1/+la+cVygU5s+flSRJdXh4dE/P9y7+7uq33vj617520803hoHnCbZ2zZq33377Ax/4wJxZE7fffnsADHjzzbdnzpy5ZMmSa6+9dmBgoBFpAENDQ/39/WPGjJk+dczuu+8wZsxo5z386b77/nT/vR0lAWD2rJmBL2688UatVRzHhRAdHR2TJ0+ePXtmGNK3Xn/jsccee+nF53vXvkNgjDHXXHPNkiVL5s6dO2vWLFcsG0XRPz6D/wQjaNM4NMW5KAXQ29s7bcqkn/7nFb++/le1Wqpl9tyK5W++vmrFsmf++sTjr7z0YhpHM6dPm73dTMHovDmzZaoIMG7MaApkadzZUd574Z777rP3nrvtZqQsFwobenvHjhnV2VEeN3b01Vf97Oabbuxdu6FSLHZ3dMyfN+fggw449OCD6tVov332HjOqu5TzQw8333TjjOlTL7v08j123fXss75oVEat/fCxx37hzM8/suShqF7L+Qg9QoFzv3S2UfK+e+8+64tnhhxRrdZZLud89HR1fObTnzrskINlmtSGh9I42mH+vMkTJzz91F/TDLfcdJPviUZsuirlGdOnfebTn1qx7JnRPd3FHAMwfuyYMaN6Vr/95uBQ/PTSFYGP3nfe6SiVPnbKKYsPP5wADLqno/Tlc740fkzPxg3rKsUigDSJo3rVKutT5HPBiR8+9pSTTpwyYWw+53WUK7NmzRo9evSoUaNmzJicz4VSarf7/oPtn+AYEkKcV5jP5wEYY2q12o477vihYz649167ffPfvnLqSR9ZsGDBjvPnnP2Fz3POf/azn61a+ZJV6V6777Jw4cLnlj/90AN/OunE4zf2DUHJ6nCjlPNlXJ+547xdF8xdsuShgYGhQj4cN3b08GBfo1od1dW1cI89vvblL59+2mnXXntNGjV+ftWVucDbZZddLrrgPJXkpk2a0NlRefutNdWBjWd+8exxE8affdYX9tprLyWTSrkYCH7g/vsN9X22VqsZZR2qqrNcqJQKnaX89vPm1urp1CmTli9bOtg/9P3vXVwbGq5UKqeddtrw8PDgxqCzUjj/W9/8j5/85Lpr/7tUKV9z9ZW5gCqZBF7l2KMOJyq75ZZbtDRC0ELgnfn50y+77LIPffDoYrF40UUXzZg66fba0GkfP7Xc0Xng/vvtseuCQuBxYo5afES1WmXUpIkd1dkxbuwoWK0kzwX+x0492ffE/DmzP37aJynFkUce2dVRufUPv3/55VXTZ0wxW0sc/D0z+E85IrqtyfM8Qkiapr7v9/f3d3Z1bdzYXywW2/ll0jzSMKUU41xra4xJ0zSfz7mzUxQlQes5l6RKcE4ZMgkuoA0ajbRU9C2QZAg8ECBTNuBEa3gMSZL5Ho+iyPd9xhih1F1NWxiDTNnAJ+7zBNBSC8GsMU5wzfM8bTA01DzKAkiUDThRRgnKpZI+F+68pzXSNAtynjGQ2hJGnBoaAWQi25mO4eFauVyMUhX4zWVmR7w6t40DLtDEhTBApiA4EglKYWyzn1mShYFntCRMaEADWQbPa65d1jyHb7mS/3+PE7jC3naoLmkdndtvHLa/0WjkQp+0ojlZpjzPcyBVAHEcc86FEC5WuuniAIBqLSoVcwAGW1XGxgIWjCKTJhCUbPZxh3znWmvKmAGURpvDRyrrc2K0ZozVqkPFUslB5qXUQohMaiZYvZEU8kGapaEnGlEjn8sTUKWU1k5pdVMAwNWCWQruIOUEaZq6xRDHcRCGLpjh0B/SWGoJYcgSFQRcprHn+00SdbKVcJizADfNShlpKROUOgQNAQOMVrypAP+utm1G8P8B3+AcAVcjkY4AAAAASUVORK5CYII=" alt="NMK Opticals Logo" class="h-full w-auto object-contain block">
+            </div>
 
-      <div class="flex items-center gap-gutter-sm">
-        <!-- COMPONENT: button-icon -->
-        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle compact view" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface text-light-secondary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close_fullscreen</span>
-        </button>
-
-        <!-- COMPONENT: button-destructive -->
-        <button id="clear-all-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-8 px-gutter-md rounded bg-light-surface text-light-error border border-light-error-border hover:bg-light-error-container transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-label text-label-md">Clear all</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main 2-Column Workspace -->
-    <div class="grid grid-cols-12 gap-gutter-sm p-gutter-sm bg-light-surface min-h-0 flex-1">
-
-      <!-- LEFT COLUMN: Current Sale Status + Line Items -->
-      <section class="col-span-7 flex flex-col gap-gutter-xs min-h-0">
-
-        <!-- Current Sale Status Strip -->
-        <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">shopping_cart</span>
-            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Current sale</span>
-            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-secondary">Items added</span>
+            <!-- Company Details aligned to exact same start & end height -->
+            <div class="flex flex-col justify-between min-h-16">
+              <h1 class="text-[15px] font-extrabold tracking-tight text-ink leading-none">NMK OPTICALS</h1>
+              <p class="text-[11px] font-semibold text-ink leading-tight">Karthikeyan Vision Center</p>
+              <p class="text-[10px] text-ink-secondary leading-tight">
+                Chetpet Rd, Opp to Govt Boys School, Avalurpet, Villupuram Dt 604201,<br>Tamil Nadu, India
+              </p>
+              <p class="text-[10px] text-ink-secondary leading-tight">
+                Email: nmkoptical@gmail.com · Phone: 7305108539
+              </p>
+            </div>
           </div>
-          <span data-design-text-token="body-sm" class="text-body-sm text-light-secondary">Review items and collect payment</span>
+
+          <!-- Receipt Reference & Date -->
+          <div class="shrink-0 text-right flex flex-col items-end">
+            <span class="text-[9px] font-semibold uppercase tracking-wider text-ink-muted leading-none">POS RECEIPT REFERENCE</span>
+            <span class="text-[11.5px] font-bold text-ink mt-1 tabular-nums leading-none">NMK/2026-27/000001</span>
+
+            <span class="text-[9px] font-semibold uppercase tracking-wider text-ink-muted mt-2 leading-none">DATE</span>
+            <span class="text-[10.5px] text-ink-secondary mt-1 tabular-nums leading-none">15 Dec 2026, 7:01 pm</span>
+          </div>
         </div>
+      </header>
 
-        <!-- Scrollable Line Items Box (exact structure, space-efficient padding) -->
-        <div id="cart-items-list" class="pos-scroll border border-light-outline-variant rounded bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs flex-1 min-h-0 overflow-y-auto">
-
-            <!-- Item 1 -->
-            <article data-item-row data-unit-price="2200" data-qty="1" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-xs flex flex-col gap-gutter-xs">
-              <header class="flex items-start justify-between gap-gutter-sm">
-                <div class="flex flex-col">
-                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bausch + Lomb</h2>
-                  <span data-design-text-token="body-sm" class="text-body-sm text-light-secondary">Power -1.75-0.75*180</span>
-                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">NMK-7-POWER-1-75-0-75-180-1797063740804</span>
-                </div>
-                <button type="button" data-remove-item aria-label="Remove Bausch + Lomb Power -1.75-0.75*180" class="text-light-on-surface-variant hover:text-light-error p-0.5 rounded transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
-                </button>
-              </header>
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <div class="inline-flex items-center border border-light-outline-variant rounded-sm bg-light-surface-container-low">
-                  <button type="button" data-qty-dec aria-label="Decrease quantity" class="px-2 py-0.5 text-light-on-surface hover:bg-light-surface-container text-body-md">−</button>
-                  <span data-qty-val data-design-text-token="title-sm" class="px-2.5 py-0.5 font-title text-title-sm tabular-nums text-light-on-surface">1</span>
-                  <button type="button" data-qty-inc aria-label="Increase quantity" class="px-2 py-0.5 text-light-on-surface hover:bg-light-surface-container text-body-md">+</button>
-                </div>
-                <span data-row-total data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹2,200.00</span>
-              </div>
-              <footer class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Contact Lens</span>
-                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-1 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Add power details</span>
-                </button>
-              </footer>
-            </article>
-
-            <!-- Item 2 -->
-            <article data-item-row data-unit-price="149" data-qty="1" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-xs flex flex-col gap-gutter-xs">
-              <header class="flex items-start justify-between gap-gutter-sm">
-                <div class="flex flex-col">
-                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ghost</h2>
-                  <span data-design-text-token="body-sm" class="text-body-sm text-light-secondary">Standard</span>
-                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">NMK-6-STANDARD-STANDARD-1797012902301</span>
-                </div>
-                <button type="button" data-remove-item aria-label="Remove ghost Standard" class="text-light-on-surface-variant hover:text-light-error p-0.5 rounded transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
-                </button>
-              </header>
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <div class="inline-flex items-center border border-light-outline-variant rounded-sm bg-light-surface-container-low">
-                  <button type="button" data-qty-dec aria-label="Decrease quantity" class="px-2 py-0.5 text-light-on-surface hover:bg-light-surface-container text-body-md">−</button>
-                  <span data-qty-val data-design-text-token="title-sm" class="px-2.5 py-0.5 font-title text-title-sm tabular-nums text-light-on-surface">1</span>
-                  <button type="button" data-qty-inc aria-label="Increase quantity" class="px-2 py-0.5 text-light-on-surface hover:bg-light-surface-container text-body-md">+</button>
-                </div>
-                <span data-row-total data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹149.00</span>
-              </div>
-            </article>
-
-          </div>
+      <!-- Customer & Cashier Info Strip -->
+      <section class="mt-6 bg-panel rounded-lg px-5 py-3.5 grid grid-cols-4 gap-4">
+        <div class="flex flex-col">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">CUSTOMER</span>
+          <span class="text-[13px] font-semibold text-ink mt-1">Elavarasan D</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">CUSTOMER ID</span>
+          <span class="text-[13px] font-semibold text-ink mt-1 tabular-nums">NMK-0001</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">PHONE</span>
+          <span class="text-[13px] font-semibold text-ink mt-1 tabular-nums">9629013209</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">CASHIER</span>
+          <span class="text-[13px] font-semibold text-ink mt-1">admin</span>
+        </div>
       </section>
 
-        <!-- RIGHT COLUMN: Customer Details + Summary + Payment Method -->
-        <aside class="col-span-5 flex flex-col gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+      <!-- Power Details Section -->
+      <section class="mt-7">
+        <h2 class="text-[13px] font-semibold text-ink">Power details</h2>
+        <div class="mt-3.5 flex items-center justify-between">
+          <span class="text-[13px] font-semibold text-ink">Power details</span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded bg-badge/70 text-[11px] font-medium text-ink-secondary">
+            Frame Only
+          </span>
+        </div>
+      </section>
 
-          <!-- Customer Details Card (at right top above Amount due) -->
-          <section class="border border-light-outline-variant rounded bg-light-surface p-gutter-sm flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <div class="flex items-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">person</span>
-                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Customer details</h2>
-              </div>
-              <div class="flex items-center gap-gutter-xs">
-                <!-- COMPONENT: badge-status -->
-                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-secondary">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Required</span>
-                </span>
-                <!-- COMPONENT: button-secondary -->
-                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Check</span>
-                </button>
-                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Add Customer Details</span>
-                </button>
-              </div>
-            </div>
+      <!-- Line Items Table -->
+      <section class="mt-7">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr class="border-b border-line text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+              <th class="text-left pb-2.5 font-semibold w-[52%]">ITEM</th>
+              <th class="text-left pb-2.5 font-semibold w-[16%]">CATEGORY</th>
+              <th class="text-center pb-2.5 font-semibold w-[8%]">QTY</th>
+              <th class="text-right pb-2.5 font-semibold w-[12%]">RATE</th>
+              <th class="text-right pb-2.5 font-semibold w-[12%]">TOTAL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-slate-100 align-top">
+              <td class="py-4 pr-4">
+                <div class="text-[12px] font-semibold text-ink">Titan</div>
+                <div class="text-[11px] text-ink-muted mt-0.5 tabular-nums">NMK-1-EXTRA-SMALL-BLUE-1797340992081</div>
+              </td>
+              <td class="py-4 text-[12px] text-ink-secondary">Eyeglasses</td>
+              <td class="py-4 text-center text-[12px] text-ink-secondary tabular-nums">1</td>
+              <td class="py-4 text-right text-[12px] text-ink-secondary tabular-nums">₹999.00</td>
+              <td class="py-4 text-right text-[12px] font-medium text-ink tabular-nums">₹999.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
 
-            <!-- 2-Column Customer Inputs -->
-            <div class="grid grid-cols-2 gap-gutter-xs">
-              <input type="text" aria-label="Customer name" placeholder="Customer name" class="w-full px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              <input type="tel" inputmode="numeric" aria-label="10-digit mobile number" placeholder="10-digit mobile number" class="w-full px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-
-            <label class="inline-flex items-center gap-gutter-xs cursor-pointer select-none">
-              <input type="checkbox" class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary w-3.5 h-3.5">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-secondary">Customer agrees to receive the invoice on WhatsApp at this number.</span>
-            </label>
-
-            <!-- Discount & Add to Wallet Row -->
-            <div class="grid grid-cols-2 gap-gutter-xs">
-              <!-- Discount Card -->
-              <div class="rounded border border-info-border bg-info-container px-gutter-sm py-gutter-xs flex flex-col gap-gutter-xs">
-                <div class="flex items-center justify-between">
-                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Discount</span>
-                  <span id="discount-badge" data-design-text-token="label-md" class="font-label text-label-md text-light-error tabular-nums">0% · - ₹0.00</span>
-                </div>
-                <div class="flex items-center gap-gutter-xs">
-                  <button type="button" data-discount-add="5" class="px-2 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm">+5%</span>
-                  </button>
-                  <button type="button" data-discount-add="10" class="px-2 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm">+10%</span>
-                  </button>
-                  <button type="button" data-discount-reset class="px-2 py-0.5 rounded-sm bg-light-surface-container border border-light-outline-variant text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Reset</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Add to Wallet Card -->
-              <div class="rounded border border-success-border bg-success-container px-gutter-sm py-gutter-xs flex flex-col gap-gutter-xs">
-                <div class="flex items-center justify-between">
-                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Add to wallet</span>
-                  <span id="wallet-add-badge" data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">0% · + ₹0.00</span>
-                </div>
-                <div class="flex items-center gap-gutter-xs">
-                  <button type="button" data-wallet-add="5" class="px-2 py-0.5 rounded-sm bg-light-surface border border-success-border text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm">+5%</span>
-                  </button>
-                  <button type="button" data-wallet-add="10" class="px-2 py-0.5 rounded-sm bg-light-surface border border-success-border text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm">+10%</span>
-                  </button>
-                  <button type="button" data-wallet-reset class="px-2 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Reset</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Use Wallet Card (exact 2-row structure) -->
-            <div class="rounded border border-info-border bg-info-container px-gutter-sm py-gutter-xs flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between">
-                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Use wallet</span>
-                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">Available: ₹0.00</span>
-              </div>
-              <label class="inline-flex items-center gap-gutter-xs cursor-pointer select-none">
-                <input type="checkbox" class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary w-3.5 h-3.5">
-                <span data-design-text-token="body-sm" class="text-body-sm text-light-secondary">Apply wallet balance to this bill</span>
-              </label>
-            </div>
-          </section>
-
-          <!-- Totals Summary -->
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between">
-              <span data-design-text-token="body-md" class="text-body-md text-light-secondary">Subtotal</span>
-              <span id="summary-subtotal" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">₹2,349.00</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span id="summary-discount-label" data-design-text-token="body-md" class="text-body-md text-light-secondary">Discount (0%)</span>
-              <span id="summary-discount" data-design-text-token="title-sm" class="font-title text-title-sm text-light-error tabular-nums">− ₹0.00</span>
-            </div>
-            <!-- COMPONENT: card-elevated -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="mt-gutter-xs flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant shadow-sm">
-              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Amount due</span>
-              <span id="summary-amount-due" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">₹2,349.00</span>
-            </article>
+    <!-- Bottom Summary & Footer -->
+    <div class="mt-16">
+      <section class="grid grid-cols-2 gap-10 items-start">
+        <!-- Payment Details Card -->
+        <div class="bg-panel rounded-xl p-5">
+          <h3 class="text-[13px] font-semibold text-ink mb-3.5">Payment details</h3>
+          <div class="flex items-center justify-between text-[12px]">
+            <span class="text-ink-secondary">CASH</span>
+            <span class="text-ink tabular-nums">₹999.00</span>
           </div>
-
-          <!-- Payment Method Header -->
-          <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
-            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">credit_card</span>
-            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Payment method</h2>
+          <div class="border-t border-line my-3.5"></div>
+          <div class="flex items-center justify-between text-[12px] font-semibold text-ink">
+            <span>Paid now</span>
+            <span class="tabular-nums">₹999.00</span>
           </div>
+        </div>
 
-          <!-- Payment Splits Container (exact 1-row horizontal structure) -->
-          <div id="payment-splits" class="flex flex-col gap-gutter-xs">
-
-            <!-- Split Row 1: Cash -->
-            <div data-split-row data-method="cash" class="rounded bg-light-surface border border-light-outline-variant px-gutter-sm py-gutter-xs flex items-end gap-gutter-xs">
-              <div class="inline-flex items-center gap-gutter-xs shrink-0 pb-0.5">
-                <button type="button" data-tender="cash" class="px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Cash</span>
-                </button>
-                <button type="button" data-tender="upi" class="px-gutter-sm py-1 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">UPI</span>
-                </button>
-                <button type="button" data-tender="card" class="px-gutter-sm py-1 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">CARD</span>
-                </button>
-              </div>
-              <label class="flex flex-col gap-0.5 flex-1 min-w-0">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Amount</span>
-                <input type="number" step="0.01" min="0" value="0.00" data-split-amount class="w-full px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              </label>
-              <label class="flex flex-col gap-0.5 flex-1 min-w-0">
-                <span data-split-extra-label data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Cash received</span>
-                <input type="text" value="0.00" data-split-extra class="w-full px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              </label>
-              <button type="button" data-remove-split aria-label="Remove payment split" class="text-light-on-surface-variant hover:text-light-error p-1 rounded self-start">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
-              </button>
-            </div>
-
-            <!-- Split Row 2: UPI -->
-            <div data-split-row data-method="upi" class="rounded bg-light-surface border border-light-outline-variant px-gutter-sm py-gutter-xs flex items-end gap-gutter-xs">
-              <div class="inline-flex items-center gap-gutter-xs shrink-0 pb-0.5">
-                <button type="button" data-tender="cash" class="px-gutter-sm py-1 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Cash</span>
-                </button>
-                <button type="button" data-tender="upi" class="px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">UPI</span>
-                </button>
-                <button type="button" data-tender="card" class="px-gutter-sm py-1 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">CARD</span>
-                </button>
-              </div>
-              <label class="flex flex-col gap-0.5 flex-1 min-w-0">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Amount</span>
-                <input type="number" step="0.01" min="0" value="0.00" data-split-amount class="w-full px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              </label>
-              <label class="flex flex-col gap-0.5 flex-1 min-w-0">
-                <span data-split-extra-label data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">UPI / card transaction reference (optional)</span>
-                <input type="text" placeholder="Enter UTR or card terminal" data-split-extra class="w-full px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              </label>
-              <button type="button" data-remove-split aria-label="Remove payment split" class="text-light-on-surface-variant hover:text-light-error p-1 rounded self-start">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
-              </button>
-            </div>
-
+        <!-- Totals Summary -->
+        <div class="pt-1">
+          <div class="flex items-center justify-between text-[12px]">
+            <span class="text-ink-muted">Subtotal</span>
+            <span class="text-ink-secondary tabular-nums">₹999.00</span>
           </div>
-
-          <!-- Amber Settlement Notice -->
-          <div class="rounded border border-warning-border bg-warning-container px-gutter-sm py-gutter-xs">
-            <p data-design-text-token="body-sm" class="text-body-sm text-on-warning-container text-pretty">
-              For UPI or card, collect payment using the shop&#39;s QR code or card terminal and verify it succeeded. The transaction reference is optional; this POS records the tender but does not initiate or independently verify provider settlement.
-            </p>
+          <div class="flex items-center justify-between text-[12px] mt-3">
+            <span class="text-ink-muted">Discount</span>
+            <span class="text-ink-secondary tabular-nums">– ₹0.00</span>
           </div>
-
-          <!-- Add Split Payment Button (below amber notice as in original) -->
-          <div>
-            <button id="add-split-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md">Add split payment</span>
-            </button>
+          <div class="border-t-2 border-ink my-4"></div>
+          <div class="flex items-baseline justify-between">
+            <span class="text-[13px] font-bold text-ink">Grand total</span>
+            <span class="text-[24px] font-extrabold text-ink tracking-tight tabular-nums">₹999.00</span>
           </div>
+        </div>
+      </section>
 
-          <!-- Collected & Pending Summary Rows -->
-          <div class="flex flex-col gap-gutter-xs mt-auto">
-            <div class="rounded bg-success-container border border-success-border px-gutter-sm py-1.5 flex items-center justify-between">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">Collected now</span>
-              <span id="collected-now" data-design-text-token="title-sm" class="font-title text-title-sm text-on-success-container tabular-nums">₹0.00</span>
-            </div>
-            <div class="rounded bg-light-error-container border border-light-error-border px-gutter-sm py-1.5 flex items-center justify-between">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container">Pending from customer</span>
-              <span id="pending-amount" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-error-container tabular-nums">₹2,349.00</span>
-            </div>
-          </div>
-
-        </aside>
-      </div>
-
-      <!-- Bottom Action Footer (Zero Overlap) -->
-      <footer class="px-gutter-md py-gutter-xs border-t border-light-outline-variant bg-light-surface flex flex-col gap-0.5 shrink-0">
-        <!-- COMPONENT: button-with-icon -->
-        <button id="complete-sale-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
-          <span id="complete-sale-label" data-design-text-token="title-md" class="font-title text-title-md tabular-nums">Complete sale · ₹2,349.00</span>
-        </button>
-        <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-center">
-          Prices and stock are verified by the server. Any unpaid balance is recorded against the customer&#39;s mobile number.
-        </p>
+      <!-- Footer -->
+      <footer class="border-t border-line pt-4 mt-7 flex items-start justify-between gap-6">
+        <div>
+          <p class="text-[12px] font-bold text-ink">Thank you for shopping with NMK Opticals.</p>
+          <p class="text-[11px] text-ink-muted mt-1">POS-generated sales receipt · No GST charged</p>
+        </div>
+        <p class="text-[11px] text-ink-muted text-right">Please retain this invoice for your records.</p>
       </footer>
-
-    </main>
-
-  <script>
-    (function () {
-      let discountPct = 0;
-      let walletAddPct = 0;
-
-      const formatINR = (num) => {
-        return '₹' + Number(num).toLocaleString('en-IN', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
-      };
-
-      const recalc = () => {
-        const rows = document.querySelectorAll('[data-item-row]');
-        let subtotal = 0;
-        let totalQty = 0;
-
-        rows.forEach((row) => {
-          const price = parseFloat(row.getAttribute('data-unit-price') || '0');
-          const qty = parseInt(row.getAttribute('data-qty') || '1', 10);
-          const rowTotal = price * qty;
-          subtotal += rowTotal;
-          totalQty += qty;
-          row.querySelector('[data-qty-val]').textContent = String(qty);
-          row.querySelector('[data-row-total]').textContent = formatINR(rowTotal);
-        });
-
-        const discountAmt = (subtotal * discountPct) / 100;
-        const walletAddAmt = (subtotal * walletAddPct) / 100;
-        const amountDue = Math.max(0, subtotal - discountAmt);
-
-        let collected = 0;
-        document.querySelectorAll('[data-split-amount]').forEach((inp) => {
-          collected += Math.max(0, parseFloat(inp.value || '0') || 0);
-        });
-        const pending = Math.max(0, amountDue - collected);
-
-        document.querySelector('#bill-item-count span').textContent = String(totalQty);
-        document.getElementById('summary-subtotal').textContent = formatINR(subtotal);
-        document.getElementById('summary-discount-label').textContent = `Discount (${discountPct}%)`;
-        document.getElementById('summary-discount').textContent = `- ${formatINR(discountAmt)}`;
-        document.getElementById('discount-badge').textContent = `${discountPct}% · - ${formatINR(discountAmt)}`;
-        document.getElementById('wallet-add-badge').textContent = `${walletAddPct}% · + ${formatINR(walletAddAmt)}`;
-        document.getElementById('summary-amount-due').textContent = formatINR(amountDue);
-        document.getElementById('collected-now').textContent = formatINR(collected);
-        document.getElementById('pending-amount').textContent = formatINR(pending);
-        document.getElementById('complete-sale-label').textContent = `Complete sale · ${formatINR(amountDue)}`;
-      };
-
-      document.getElementById('cart-items-list').addEventListener('click', (e) => {
-        const row = e.target.closest('[data-item-row]');
-        if (!row) return;
-        if (e.target.closest('[data-qty-inc]')) {
-          row.setAttribute('data-qty', String(parseInt(row.getAttribute('data-qty'), 10) + 1));
-          recalc();
-        } else if (e.target.closest('[data-qty-dec]')) {
-          const cur = parseInt(row.getAttribute('data-qty'), 10);
-          if (cur > 1) {
-            row.setAttribute('data-qty', String(cur - 1));
-            recalc();
-          }
-        } else if (e.target.closest('[data-remove-item]')) {
-          row.remove();
-          recalc();
-        }
-      });
-
-      document.querySelectorAll('[data-discount-add]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          discountPct = Math.min(100, discountPct + parseInt(btn.getAttribute('data-discount-add'), 10));
-          recalc();
-        });
-      });
-      document.querySelector('[data-discount-reset]').addEventListener('click', () => {
-        discountPct = 0;
-        recalc();
-      });
-
-      document.querySelectorAll('[data-wallet-add]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          walletAddPct = Math.min(100, walletAddPct + parseInt(btn.getAttribute('data-wallet-add'), 10));
-          recalc();
-        });
-      });
-      document.querySelector('[data-wallet-reset]').addEventListener('click', () => {
-        walletAddPct = 0;
-        recalc();
-      });
-
-      document.getElementById('payment-splits').addEventListener('click', (e) => {
-        const tenderBtn = e.target.closest('[data-tender]');
-        if (tenderBtn) {
-          const splitRow = tenderBtn.closest('[data-split-row]');
-          const method = tenderBtn.getAttribute('data-tender');
-          splitRow.setAttribute('data-method', method);
-          splitRow.querySelectorAll('[data-tender]').forEach((b) => {
-            const active = b === tenderBtn;
-            b.className = active
-              ? 'px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary'
-              : 'px-2.5 py-1 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low';
-          });
-          const extraLabel = splitRow.querySelector('[data-split-extra-label]');
-          const extraInput = splitRow.querySelector('[data-split-extra]');
-          if (method === 'cash') {
-            extraLabel.textContent = 'Cash received';
-            extraInput.placeholder = '0.00';
-          } else {
-            extraLabel.textContent = 'UPI / card reference (optional)';
-            extraInput.placeholder = 'Enter UTR or card terminal';
-          }
-          return;
-        }
-        if (e.target.closest('[data-remove-split]')) {
-          const splits = document.querySelectorAll('[data-split-row]');
-          if (splits.length > 1) {
-            e.target.closest('[data-split-row]').remove();
-            recalc();
-          }
-        }
-      });
-
-      document.getElementById('payment-splits').addEventListener('input', (e) => {
-        if (e.target.matches('[data-split-amount]')) recalc();
-      });
-
-      document.getElementById('clear-all-btn').addEventListener('click', () => {
-        document.querySelectorAll('[data-item-row]').forEach((r) => r.remove());
-        discountPct = 0;
-        walletAddPct = 0;
-        recalc();
-      });
-
-      recalc();
-    })();
-  </script>
+    </div>
+  </div>
 
 
 </body></html>
