@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Store Analytics — Wastage Control</title>
+  <title>Store Analytics — Financial Reports</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -271,26 +271,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">inventory</span>
           <span data-design-text-token="label-md" class="text-label-md">Inventory Analytics</span>
         </a>
-        <a href="#" aria-current="page" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant font-label whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+        <a href="../store-analytics-wastage/StoreAnalyticsWastage.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface font-label whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
           <span data-design-text-token="label-md" class="text-label-md">Wastage Control</span>
         </a>
-        <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface font-label whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+        <a href="#" aria-current="page" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant font-label whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_balance</span>
           <span data-design-text-token="label-md" class="text-label-md">Financial Reports</span>
         </a>
       </nav>
     </header>
 
-    <!-- Main Dashboard Content (Reports -> Wastage Control) -->
+    <!-- Main Dashboard Content (Reports -> Financial Reports) -->
     <main class="flex-1 w-full max-w-[1280px] mx-auto p-gutter-xl flex flex-col gap-gutter-xl">
 
       <!-- Subsection Header -->
       <div class="flex flex-wrap items-center justify-between gap-gutter-md">
         <div>
-          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Store Analytics — Wastage Control</h1>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Store Analytics — Financial Reports</h1>
           <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-            Audited stock losses by reason and product • Ordinary stock corrections excluded • Dec 1 – Dec 15, 2026
+            Profitability after COGS and recorded operating expenses • Gross profit is reported separately from net profit • Dec 1 – Dec 15, 2026
           </p>
         </div>
 
@@ -308,246 +308,281 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- COMPONENT: button-primary -->
           <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:pointer-events-none">
-            <span data-design-text-token="label-lg" class="text-label-lg">Export Audit Log</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Export P&amp;L Statement</span>
           </button>
         </div>
       </div>
 
-      <!-- Row 1: Wastage KPIs -->
-      <section aria-label="Wastage Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+      <!-- Row 1: Financial Summary KPIs -->
+      <section aria-label="Financial Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
 
-        <!-- KPI 1: Total Wastage Qty & Cost -->
+        <!-- KPI 1: Net Sales & Total Sales -->
         <!-- COMPONENT: card-elevated -->
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
           <header class="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Estimated Wastage Cost</h2>
-              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">₹10,800.00</p>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Net Sales</h2>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">₹17,31,400.00</p>
             </div>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label shrink-0">
-              <span data-design-text-token="label-md" class="text-label-md">Audited</span>
+              <span data-design-text-token="label-md" class="text-label-md tabular-nums">Gross ₹18.46L</span>
             </span>
           </header>
           <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Total Wastage Qty</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">18 units</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Discounts &amp; Returns</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums">-₹1,14,200.00</span>
           </div>
         </article>
 
-        <!-- KPI 2: Damaged Products -->
+        <!-- KPI 2: Gross Profit & Margin -->
         <!-- COMPONENT: card-elevated -->
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
           <header class="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Damaged Products</h2>
-              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">9 units</p>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Gross Profit</h2>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">₹7,27,190.00</p>
             </div>
-            <!-- COMPONENT: badge-error -->
-            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label shrink-0">
-              <span data-design-text-token="label-md" class="text-label-md tabular-nums">63.4% cost</span>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label shrink-0">
+              <span data-design-text-token="label-md" class="text-label-md tabular-nums">42.0% margin</span>
             </span>
           </header>
           <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Loss Value</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹6,850.00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cost of Goods Sold</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹10,04,210.00</span>
           </div>
         </article>
 
-        <!-- KPI 3: Expired Products -->
+        <!-- KPI 3: Operating Expenses -->
         <!-- COMPONENT: card-elevated -->
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
           <header class="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Expired Products</h2>
-              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">4 units</p>
-            </div>
-            <!-- COMPONENT: badge-warning -->
-            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label shrink-0">
-              <span data-design-text-token="label-md" class="text-label-md tabular-nums">11.1% cost</span>
-            </span>
-          </header>
-          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Loss Value</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹1,200.00</span>
-          </div>
-        </article>
-
-        <!-- KPI 4: Lost / Missing & Supplier-Damaged -->
-        <!-- COMPONENT: card-elevated -->
-        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
-          <header class="flex items-start justify-between gap-gutter-sm">
-            <div>
-              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Missing &amp; Supplier-Damaged</h2>
-              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">5 units</p>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Operating Expenses</h2>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">₹3,84,500.00</p>
             </div>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label shrink-0">
-              <span data-design-text-token="label-md" class="text-label-md tabular-nums">₹2,750.00</span>
+              <span data-design-text-token="label-md" class="text-label-md">5 Entries</span>
             </span>
           </header>
           <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Missing: <strong class="text-light-on-surface font-medium">2</strong></span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Supplier: <strong class="text-light-on-surface font-medium">3</strong></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Expense Share</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">22.2% of net sales</span>
+          </div>
+        </article>
+
+        <!-- KPI 4: Net Operating Profit & Inventory Value -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Net Operating Profit</h2>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">₹3,42,690.00</p>
+            </div>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label shrink-0">
+              <span data-design-text-token="label-md" class="text-label-md tabular-nums">19.8% net</span>
+            </span>
+          </header>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Inventory Value</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹24,85,400.00</span>
           </div>
         </article>
       </section>
 
-      <!-- Row 2: Monthly Wastage Trends & Wastage by Reason -->
+      <!-- Row 2: Profit & Loss Statement / Trend & Operating Expense Breakdown -->
       <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
 
-        <!-- Monthly Wastage Trends -->
+        <!-- P&L Summary & Monthly Trend -->
         <article class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
           <header class="flex flex-wrap items-center justify-between gap-gutter-md">
             <div>
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Monthly Wastage Trends</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Audited monthly wastage loss over the last 6 months</p>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Profit &amp; Loss Summary</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">From gross sales to net operating profit after recorded expenses</p>
             </div>
 
             <!-- COMPONENT: tabs-horizontal -->
             <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
-              <div role="tablist" aria-label="Wastage Trend Metric" class="inline-flex items-center p-1 rounded-sm bg-light-surface-container border border-light-outline-variant gap-1">
-                <button role="tab" id="w-cost" aria-selected="true" tabindex="0" onclick="setWastageChart(&#39;cost&#39;)" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="text-label-md">Cost (₹)</span>
+              <div role="tablist" aria-label="P&amp;L View" class="inline-flex items-center p-1 rounded-sm bg-light-surface-container border border-light-outline-variant gap-1">
+                <button role="tab" id="pl-tab-statement" aria-selected="true" tabindex="0" onclick="setPLView(&#39;statement&#39;)" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Statement</span>
                 </button>
-                <button role="tab" id="w-qty" aria-selected="false" tabindex="-1" onclick="setWastageChart(&#39;qty&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="text-label-md">Quantity</span>
+                <button role="tab" id="pl-tab-trend" aria-selected="false" tabindex="-1" onclick="setPLView(&#39;trend&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">6-Mo Trend</span>
                 </button>
               </div>
             </div>
           </header>
 
-          <div class="w-full">
-            <svg viewBox="0 0 620 200" class="w-full h-48 overflow-visible" role="img" aria-label="Line chart showing monthly wastage trends">
-              <defs>
-                <linearGradient id="wastageGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#BA1A1A" stop-opacity="0.12"></stop>
-                  <stop offset="100%" stop-color="#BA1A1A" stop-opacity="0.0"></stop>
-                </linearGradient>
-              </defs>
+          <!-- View 1: Statement Breakdown -->
+          <div id="pl-panel-statement" class="flex flex-col divide-y divide-light-outline-variant border border-light-outline-variant rounded-sm">
+            <div class="px-4 py-2.5 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Total Gross Sales</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹18,45,600.00</span>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between gap-gutter-sm bg-light-surface-container-low">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Less: Discounts (₹76,800) &amp; Returns (₹37,400)</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-error tabular-nums">-₹1,14,200.00</span>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Net Sales</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹17,31,400.00</span>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between gap-gutter-sm bg-light-surface-container-low">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Less: Cost of Goods Sold (COGS)</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">-₹10,04,210.00</span>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Gross Profit</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">(42.0% margin • before expenses)</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹7,27,190.00</span>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between gap-gutter-sm bg-light-surface-container-low">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Less: Recorded Operating Expenses</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-error tabular-nums">-₹3,84,500.00</span>
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between gap-gutter-sm bg-success-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-success-container">Net Operating Profit (19.8% Net Margin)</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-success-container tabular-nums">₹3,42,690.00</span>
+            </div>
+          </div>
 
-              <g id="w-y-labels" font-size="11" fill="#43474E">
-                <line x1="48" y1="20" x2="604" y2="20" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
-                <text x="40" y="24" text-anchor="end">₹18k</text>
+          <!-- View 2: 6-Month Profit Trend Chart -->
+          <div id="pl-panel-trend" class="w-full hidden">
+            <svg viewBox="0 0 620 200" class="w-full h-48 overflow-visible" role="img" aria-label="Line chart comparing monthly gross profit and net operating profit">
+              <g font-size="11" fill="#43474E">
+                <line x1="56" y1="20" x2="604" y2="20" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
+                <text x="48" y="24" text-anchor="end">₹8L</text>
 
-                <line x1="48" y1="68" x2="604" y2="68" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
-                <text x="40" y="72" text-anchor="end">₹12k</text>
+                <line x1="56" y1="68" x2="604" y2="68" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
+                <text x="48" y="72" text-anchor="end">₹6L</text>
 
-                <line x1="48" y1="116" x2="604" y2="116" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
-                <text x="40" y="120" text-anchor="end">₹6k</text>
+                <line x1="56" y1="116" x2="604" y2="116" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
+                <text x="48" y="120" text-anchor="end">₹4L</text>
 
-                <line x1="48" y1="164" x2="604" y2="164" stroke="#D5D8E0"></line>
-                <text x="40" y="168" text-anchor="end">₹0</text>
+                <line x1="56" y1="164" x2="604" y2="164" stroke="#D5D8E0"></line>
+                <text x="48" y="168" text-anchor="end">₹0</text>
               </g>
 
-              <path id="w-area" d="M 56 50 L 164 62 L 272 44 L 380 72 L 488 76 L 596 80 L 596 164 L 56 164 Z" fill="url(#wastageGrad)"></path>
-              <path id="w-line" d="M 56 50 L 164 62 L 272 44 L 380 72 L 488 76 L 596 80" fill="none" stroke="#BA1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <!-- Gross Profit Line -->
+              <path d="M 64 56 L 170 50 L 276 42 L 382 48 L 488 38 L 594 34" fill="none" stroke="#002D5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <!-- Net Operating Profit Line -->
+              <path d="M 64 114 L 170 108 L 276 100 L 382 104 L 488 94 L 594 88" fill="none" stroke="#1E7B48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
 
-              <g id="w-dots">
-                <circle cx="56" cy="50" r="3.5" fill="#FFFFFF" stroke="#BA1A1A" stroke-width="2"></circle>
-                <circle cx="164" cy="62" r="3.5" fill="#FFFFFF" stroke="#BA1A1A" stroke-width="2"></circle>
-                <circle cx="272" cy="44" r="3.5" fill="#FFFFFF" stroke="#BA1A1A" stroke-width="2"></circle>
-                <circle cx="380" cy="72" r="3.5" fill="#FFFFFF" stroke="#BA1A1A" stroke-width="2"></circle>
-                <circle cx="488" cy="76" r="3.5" fill="#FFFFFF" stroke="#BA1A1A" stroke-width="2"></circle>
-                <circle cx="596" cy="80" r="4" fill="#BA1A1A" stroke="#FFFFFF" stroke-width="2"></circle>
+              <g>
+                <circle cx="64" cy="56" r="3.5" fill="#FFFFFF" stroke="#002D5A" stroke-width="2"></circle>
+                <circle cx="170" cy="50" r="3.5" fill="#FFFFFF" stroke="#002D5A" stroke-width="2"></circle>
+                <circle cx="276" cy="42" r="3.5" fill="#FFFFFF" stroke="#002D5A" stroke-width="2"></circle>
+                <circle cx="382" cy="48" r="3.5" fill="#FFFFFF" stroke="#002D5A" stroke-width="2"></circle>
+                <circle cx="488" cy="38" r="3.5" fill="#FFFFFF" stroke="#002D5A" stroke-width="2"></circle>
+                <circle cx="594" cy="34" r="4" fill="#002D5A" stroke="#FFFFFF" stroke-width="2"></circle>
+
+                <circle cx="64" cy="114" r="3.5" fill="#FFFFFF" stroke="#1E7B48" stroke-width="2"></circle>
+                <circle cx="170" cy="108" r="3.5" fill="#FFFFFF" stroke="#1E7B48" stroke-width="2"></circle>
+                <circle cx="276" cy="100" r="3.5" fill="#FFFFFF" stroke="#1E7B48" stroke-width="2"></circle>
+                <circle cx="382" cy="104" r="3.5" fill="#FFFFFF" stroke="#1E7B48" stroke-width="2"></circle>
+                <circle cx="488" cy="94" r="3.5" fill="#FFFFFF" stroke="#1E7B48" stroke-width="2"></circle>
+                <circle cx="594" cy="88" r="4" fill="#1E7B48" stroke="#FFFFFF" stroke-width="2"></circle>
               </g>
 
               <g font-size="11" fill="#43474E">
-                <text x="56" y="186" text-anchor="start">Jul</text>
-                <text x="164" y="186" text-anchor="middle">Aug</text>
-                <text x="272" y="186" text-anchor="middle">Sep</text>
-                <text x="380" y="186" text-anchor="middle">Oct</text>
+                <text x="64" y="186" text-anchor="start">Jul</text>
+                <text x="170" y="186" text-anchor="middle">Aug</text>
+                <text x="276" y="186" text-anchor="middle">Sep</text>
+                <text x="382" y="186" text-anchor="middle">Oct</text>
                 <text x="488" y="186" text-anchor="middle">Nov</text>
-                <text x="596" y="186" text-anchor="end">Dec (MTD)</text>
+                <text x="594" y="186" text-anchor="end">Dec (MTD)</text>
               </g>
             </svg>
           </div>
 
           <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6-month wastage reduction</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">-23.9% (₹14,200 → ₹10,800)</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Expense-recording enabled • Gross profit ≠ Net profit</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">+6.2% net profit vs prior period</span>
           </footer>
         </article>
 
-        <!-- Wastage by Reason Breakdown -->
+        <!-- Operating Expenses & Inventory Valuation -->
         <article class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
           <header>
-            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Wastage by Reason</h2>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Explicit audited categories for stock write-offs</p>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Operating Expenses</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recorded store overheads required for net operating profit</p>
           </header>
 
           <div class="flex flex-col gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Damaged (Edging / Handling)</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">₹6,850</strong> (9 units)</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Staff Salaries</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">₹1,78,000</strong> (46.3%)</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                <div class="h-full bg-light-error rounded-full" style="width: 63.4%;"></div>
+                <div class="h-full bg-light-primary rounded-full" style="width: 46.3%;"></div>
               </div>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Lost or Missing Stock</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">₹1,550</strong> (2 units)</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Store Rent</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">₹1,45,000</strong> (37.7%)</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                <div class="h-full bg-light-primary rounded-full" style="width: 14.4%;"></div>
+                <div class="h-full bg-light-secondary rounded-full" style="width: 37.7%;"></div>
               </div>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Expired Products</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">₹1,200</strong> (4 units)</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Lab &amp; Store Maintenance</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">₹37,000</strong> (9.6%)</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                <div class="h-full bg-light-tertiary rounded-full" style="width: 11.1%;"></div>
+                <div class="h-full bg-light-tertiary rounded-full" style="width: 9.6%;"></div>
               </div>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Supplier-Damaged</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">₹1,200</strong> (3 units)</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Electricity &amp; Utilities</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">₹24,500</strong> (6.4%)</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                <div class="h-full bg-light-secondary rounded-full" style="width: 11.1%;"></div>
+                <div class="h-full bg-light-error rounded-full" style="width: 6.4%;"></div>
               </div>
             </div>
           </div>
 
           <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ordinary corrections excluded</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹10,800.00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Current Inventory Value (at cost)</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹24,85,400.00</span>
           </footer>
         </article>
       </section>
 
-      <!-- Row 3: Wastage by Product & Audited Reason Table -->
-      <section aria-label="Wastage by Product and Reason">
+      <!-- Row 3: Recorded Operating Expense Ledger Table -->
+      <section aria-label="Recorded Operating Expenses">
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded shadow-sm flex flex-col">
           <header class="p-gutter-xl pb-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
             <div>
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Wastage by Product &amp; Reason</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Audited wastage entries recorded with explicit reason codes</p>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recorded Operating Expenses</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verified expense entries deducted from gross profit to derive net operating profit</p>
             </div>
 
             <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
-              <div role="tablist" aria-label="Wastage Reason Filter" class="inline-flex items-center p-1 rounded-sm bg-light-surface-container border border-light-outline-variant gap-1 overflow-x-auto">
-                <button role="tab" id="wf-all" aria-selected="true" tabindex="0" onclick="filterWastage(&#39;all&#39;)" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm whitespace-nowrap transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="text-label-md">All (6)</span>
+              <div role="tablist" aria-label="Expense Category Filter" class="inline-flex items-center p-1 rounded-sm bg-light-surface-container border border-light-outline-variant gap-1 overflow-x-auto">
+                <button role="tab" id="ef-all" aria-selected="true" tabindex="0" onclick="filterExpenses(&#39;all&#39;)" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">All (5)</span>
                 </button>
-                <button role="tab" id="wf-damaged" aria-selected="false" tabindex="-1" onclick="filterWastage(&#39;damaged&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label whitespace-nowrap transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="text-label-md">Damaged</span>
+                <button role="tab" id="ef-fixed" aria-selected="false" tabindex="-1" onclick="filterExpenses(&#39;fixed&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Fixed</span>
                 </button>
-                <button role="tab" id="wf-expired" aria-selected="false" tabindex="-1" onclick="filterWastage(&#39;expired&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label whitespace-nowrap transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="text-label-md">Expired</span>
+                <button role="tab" id="ef-utilities" aria-selected="false" tabindex="-1" onclick="filterExpenses(&#39;utilities&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Utilities</span>
                 </button>
-                <button role="tab" id="wf-missing" aria-selected="false" tabindex="-1" onclick="filterWastage(&#39;missing&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label whitespace-nowrap transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="text-label-md">Missing</span>
-                </button>
-                <button role="tab" id="wf-supplier" aria-selected="false" tabindex="-1" onclick="filterWastage(&#39;supplier&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label whitespace-nowrap transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="text-label-md">Supplier-Damaged</span>
+                <button role="tab" id="ef-ops" aria-selected="false" tabindex="-1" onclick="filterExpenses(&#39;ops&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Operations</span>
                 </button>
               </div>
             </div>
@@ -559,73 +594,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <thead>
                 <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">Product</span>
+                    <span data-design-text-token="label-md">Expense Item</span>
                   </th>
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">SKU</span>
+                    <span data-design-text-token="label-md">Voucher</span>
                   </th>
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">Audited Reason</span>
+                    <span data-design-text-token="label-md">Category</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Payment Mode</span>
                   </th>
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">Qty</span>
-                  </th>
-                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">Est. Cost</span>
+                    <span data-design-text-token="label-md">Amount</span>
                   </th>
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant text-right">
                     <span data-design-text-token="label-md">Recorded</span>
                   </th>
                 </tr>
               </thead>
-              <tbody id="wastage-tbody" class="divide-y divide-light-outline-variant">
+              <tbody id="expense-tbody" class="divide-y divide-light-outline-variant">
                 <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Progressive Photochromic Lens Blank</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">LNS-3310</span></td>
-                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label"><span data-design-text-token="label-md" class="text-label-md">Damaged (Edging)</span></span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">4</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹4,100.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 14 • admin</span></td>
-                </tr>
-                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Acetate Full-Rim Frame (Tortoise)</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">FRM-2081</span></td>
-                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label"><span data-design-text-token="label-md" class="text-label-md">Damaged (Hinge)</span></span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">3</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹1,850.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 12 • admin</span></td>
-                </tr>
-                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Polarized Aviator Sunglasses</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">SUN-1095</span></td>
-                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label"><span data-design-text-token="label-md" class="text-label-md">Lost / Missing</span></span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">2</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹1,550.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 10 • admin</span></td>
-                </tr>
-                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Multi-Purpose Lens Care Solution</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">ACC-2140</span></td>
-                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label"><span data-design-text-token="label-md" class="text-label-md">Expired</span></span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">4</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹1,200.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 08 • admin</span></td>
-                </tr>
-                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Blue-Cut Anti-Reflective Lens</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">LNS-1042</span></td>
-                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label"><span data-design-text-token="label-md" class="text-label-md">Supplier-Damaged</span></span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">3</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹1,200.00</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Store Staff Salaries &amp; Optometrist Pay</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">EXP-4101</span></td>
+                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label"><span data-design-text-token="label-md" class="text-label-md">Fixed • Payroll</span></span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Bank Transfer</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹1,78,000.00</span></td>
                   <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 05 • admin</span></td>
                 </tr>
                 <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Kids Flexible TR90 Frame</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">FRM-1190</span></td>
-                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label"><span data-design-text-token="label-md" class="text-label-md">Damaged (Handling)</span></span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">2</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹900.00</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Showroom Lease Rent (AVP-1)</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">EXP-4098</span></td>
+                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label"><span data-design-text-token="label-md" class="text-label-md">Fixed • Rent</span></span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">NEFT</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹1,45,000.00</span></td>
                   <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 02 • admin</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Lens Edging Lab Consumables &amp; Servicing</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">EXP-4112</span></td>
+                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label"><span data-design-text-token="label-md" class="text-label-md">Operations</span></span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">UPI</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹24,500.00</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 11 • admin</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Electricity &amp; AC Power Bill (TNEB)</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">EXP-4106</span></td>
+                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label"><span data-design-text-token="label-md" class="text-label-md">Utilities</span></span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">UPI</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹24,500.00</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 08 • admin</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Packaging Cases, Microfiber Cloths &amp; Cleaning</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">EXP-4115</span></td>
+                  <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label"><span data-design-text-token="label-md" class="text-label-md">Operations</span></span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Cash</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹12,500.00</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 14 • admin</span></td>
                 </tr>
               </tbody>
             </table>
@@ -637,81 +664,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    const wastageChartData = {
-      cost: {
-        area: "M 56 50 L 164 62 L 272 44 L 380 72 L 488 76 L 596 80 L 596 164 L 56 164 Z",
-        line: "M 56 50 L 164 62 L 272 44 L 380 72 L 488 76 L 596 80",
-        dots: [
-          { cx: 56, cy: 50 }, { cx: 164, cy: 62 }, { cx: 272, cy: 44 },
-          { cx: 380, cy: 72 }, { cx: 488, cy: 76 }, { cx: 596, cy: 80 }
-        ],
-        yLabels: ["₹18k", "₹12k", "₹6k", "₹0"]
-      },
-      qty: {
-        area: "M 56 64 L 164 72 L 272 52 L 380 84 L 488 88 L 596 96 L 596 164 L 56 164 Z",
-        line: "M 56 64 L 164 72 L 272 52 L 380 84 L 488 88 L 596 96",
-        dots: [
-          { cx: 56, cy: 64 }, { cx: 164, cy: 72 }, { cx: 272, cy: 52 },
-          { cx: 380, cy: 84 }, { cx: 488, cy: 88 }, { cx: 596, cy: 96 }
-        ],
-        yLabels: ["45", "30", "15", "0"]
-      }
-    };
+    function setPLView(mode) {
+      const stmtPanel = document.getElementById('pl-panel-statement');
+      const trendPanel = document.getElementById('pl-panel-trend');
+      const stmtTab = document.getElementById('pl-tab-statement');
+      const trendTab = document.getElementById('pl-tab-trend');
 
-    function setWastageChart(mode) {
-      ["cost", "qty"].forEach((m) => {
-        const btn = document.getElementById("w-" + m);
-        const active = m === mode;
-        btn.setAttribute("aria-selected", active ? "true" : "false");
-        btn.setAttribute("tabindex", active ? "0" : "-1");
-        btn.className = active
-          ? "px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm transition-colors duration-state-change ease-state-change"
-          : "px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change ease-state-change";
-      });
-      const d = wastageChartData[mode];
-      document.getElementById("w-area").setAttribute("d", d.area);
-      document.getElementById("w-line").setAttribute("d", d.line);
-      document.getElementById("w-dots").innerHTML = d.dots.map((pt, i) => {
-        const isLast = i === d.dots.length - 1;
-        return `<circle cx="${pt.cx}" cy="${pt.cy}" r="${isLast ? 4 : 3.5}" fill="${isLast ? '#BA1A1A' : '#FFFFFF'}" stroke="${isLast ? '#FFFFFF' : '#BA1A1A'}" stroke-width="2" />`;
-      }).join("");
-      const yTexts = document.getElementById("w-y-labels").querySelectorAll("text");
-      d.yLabels.forEach((lbl, i) => {
-        if (yTexts[i]) yTexts[i].textContent = lbl;
-      });
+      const activeCls = 'px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm transition-colors duration-state-change ease-state-change';
+      const inactiveCls = 'px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change ease-state-change';
+
+      if (mode === 'statement') {
+        stmtPanel.classList.remove('hidden');
+        trendPanel.classList.add('hidden');
+        stmtTab.className = activeCls;
+        trendTab.className = inactiveCls;
+        stmtTab.setAttribute('aria-selected', 'true');
+        trendTab.setAttribute('aria-selected', 'false');
+      } else {
+        stmtPanel.classList.add('hidden');
+        trendPanel.classList.remove('hidden');
+        trendTab.className = activeCls;
+        stmtTab.className = inactiveCls;
+        trendTab.setAttribute('aria-selected', 'true');
+        stmtTab.setAttribute('aria-selected', 'false');
+      }
     }
 
-    const wastageRows = [
-      { cat: "damaged", name: "Progressive Photochromic Lens Blank", sku: "LNS-3310", reason: "Damaged (Edging)", badge: "bg-light-error-container text-light-on-error-container", qty: "4", cost: "₹4,100.00", rec: "Dec 14 • admin" },
-      { cat: "damaged", name: "Acetate Full-Rim Frame (Tortoise)", sku: "FRM-2081", reason: "Damaged (Hinge)", badge: "bg-light-error-container text-light-on-error-container", qty: "3", cost: "₹1,850.00", rec: "Dec 12 • admin" },
-      { cat: "missing", name: "Polarized Aviator Sunglasses", sku: "SUN-1095", reason: "Lost / Missing", badge: "bg-light-surface-container text-light-on-surface-variant", qty: "2", cost: "₹1,550.00", rec: "Dec 10 • admin" },
-      { cat: "expired", name: "Multi-Purpose Lens Care Solution", sku: "ACC-2140", reason: "Expired", badge: "bg-warning-container text-on-warning-container", qty: "4", cost: "₹1,200.00", rec: "Dec 08 • admin" },
-      { cat: "supplier", name: "Blue-Cut Anti-Reflective Lens", sku: "LNS-1042", reason: "Supplier-Damaged", badge: "bg-light-secondary-container text-light-on-secondary-container", qty: "3", cost: "₹1,200.00", rec: "Dec 05 • admin" },
-      { cat: "damaged", name: "Kids Flexible TR90 Frame", sku: "FRM-1190", reason: "Damaged (Handling)", badge: "bg-light-error-container text-light-on-error-container", qty: "2", cost: "₹900.00", rec: "Dec 02 • admin" }
+    const expenseRows = [
+      { item: 'Store Staff Salaries & Optometrist Pay', voucher: 'EXP-4101', cat: 'Fixed • Payroll', group: 'fixed', badge: 'bg-light-secondary-container text-light-on-secondary-container', mode: 'Bank Transfer', amount: '₹1,78,000.00', recorded: 'Dec 05 • admin' },
+      { item: 'Showroom Lease Rent (AVP-1)', voucher: 'EXP-4098', cat: 'Fixed • Rent', group: 'fixed', badge: 'bg-light-secondary-container text-light-on-secondary-container', mode: 'NEFT', amount: '₹1,45,000.00', recorded: 'Dec 02 • admin' },
+      { item: 'Lens Edging Lab Consumables & Servicing', voucher: 'EXP-4112', cat: 'Operations', group: 'ops', badge: 'bg-light-surface-container text-light-on-surface-variant', mode: 'UPI', amount: '₹24,500.00', recorded: 'Dec 11 • admin' },
+      { item: 'Electricity & AC Power Bill (TNEB)', voucher: 'EXP-4106', cat: 'Utilities', group: 'utilities', badge: 'bg-warning-container text-on-warning-container', mode: 'UPI', amount: '₹24,500.00', recorded: 'Dec 08 • admin' },
+      { item: 'Packaging Cases, Microfiber Cloths & Cleaning', voucher: 'EXP-4115', cat: 'Operations', group: 'ops', badge: 'bg-light-surface-container text-light-on-surface-variant', mode: 'Cash', amount: '₹12,500.00', recorded: 'Dec 14 • admin' }
     ];
 
-    function filterWastage(cat) {
-      ["all", "damaged", "expired", "missing", "supplier"].forEach((c) => {
-        const btn = document.getElementById("wf-" + c);
-        const active = c === cat;
-        btn.setAttribute("aria-selected", active ? "true" : "false");
-        btn.setAttribute("tabindex", active ? "0" : "-1");
-        btn.className = active
-          ? "px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm whitespace-nowrap transition-colors duration-state-change ease-state-change"
-          : "px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label whitespace-nowrap transition-colors duration-state-change ease-state-change";
+    function filterExpenses(group) {
+      const tabs = ['all', 'fixed', 'utilities', 'ops'];
+      tabs.forEach(function (t) {
+        const el = document.getElementById('ef-' + t);
+        if (t === group) {
+          el.className = 'px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm whitespace-nowrap transition-colors duration-state-change ease-state-change';
+          el.setAttribute('aria-selected', 'true');
+          el.setAttribute('tabindex', '0');
+        } else {
+          el.className = 'px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label whitespace-nowrap transition-colors duration-state-change ease-state-change';
+          el.setAttribute('aria-selected', 'false');
+          el.setAttribute('tabindex', '-1');
+        }
       });
 
-      const list = cat === "all" ? wastageRows : wastageRows.filter((r) => r.cat === cat);
-      document.getElementById("wastage-tbody").innerHTML = list.map((r) => `
-        <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-          <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">${r.name}</span></td>
-          <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">${r.sku}</span></td>
-          <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full ${r.badge} font-label"><span data-design-text-token="label-md" class="text-label-md">${r.reason}</span></span></td>
-          <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">${r.qty}</span></td>
-          <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">${r.cost}</span></td>
-          <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">${r.rec}</span></td>
-        </tr>
-      `).join("");
+      const list = group === 'all' ? expenseRows : expenseRows.filter(function (r) { return r.group === group; });
+      const tbody = document.getElementById('expense-tbody');
+      tbody.innerHTML = list.map(function (r) {
+        return '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">' +
+          '<td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">' + r.item + '</span></td>' +
+          '<td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">' + r.voucher + '</span></td>' +
+          '<td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full ' + r.badge + ' font-label"><span data-design-text-token="label-md" class="text-label-md">' + r.cat + '</span></span></td>' +
+          '<td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">' + r.mode + '</span></td>' +
+          '<td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">' + r.amount + '</span></td>' +
+          '<td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">' + r.recorded + '</span></td>' +
+        '</tr>';
+      }).join('');
     }
   </script>
 
