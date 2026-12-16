@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Store Analytics — Customer Analytics</title>
+  <title>Store Analytics — Inventory Analytics</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -263,11 +263,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_up</span>
           <span data-design-text-token="label-md" class="text-label-md">Sales Analytics</span>
         </a>
-        <a href="#" aria-current="page" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant font-label whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+        <a href="../store-analytics-customers/StoreAnalyticsCustomers.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface font-label whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
           <span data-design-text-token="label-md" class="text-label-md">Customer Analytics</span>
         </a>
-        <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface font-label whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+        <a href="#" aria-current="page" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant font-label whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">inventory</span>
           <span data-design-text-token="label-md" class="text-label-md">Inventory Analytics</span>
         </a>
@@ -282,15 +282,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </nav>
     </header>
 
-    <!-- Main Dashboard Content (Reports -> Customer Analytics) -->
+    <!-- Main Dashboard Content (Reports -> Inventory Analytics) -->
     <main class="flex-1 w-full max-w-[1280px] mx-auto p-gutter-xl flex flex-col gap-gutter-xl">
 
       <!-- Subsection Header -->
       <div class="flex flex-wrap items-center justify-between gap-gutter-md">
         <div>
-          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Store Analytics — Customer Analytics</h1>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Store Analytics — Inventory Analytics</h1>
           <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-            Customer growth, retention, spending behaviour, and recorded age demographics • Dec 1 – Dec 15, 2026
+            Stock health, movement velocity, valuation, and ageing from live Inventory records • Dec 1 – Dec 15, 2026
           </p>
         </div>
 
@@ -313,306 +313,241 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-      <!-- Row 1: Customer KPIs -->
-      <section aria-label="Customer Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+      <!-- Row 1: Inventory Health KPIs -->
+      <section aria-label="Inventory Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
 
-        <!-- KPI 1: Total Customers -->
+        <!-- KPI 1: Total Products & Tracked Variants -->
         <!-- COMPONENT: card-elevated -->
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
           <header class="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Customers</h2>
-              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">4,820</p>
-            </div>
-            <!-- COMPONENT: badge-success -->
-            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label shrink-0">
-              <span data-design-text-token="label-md" class="text-label-md tabular-nums">+6.2%</span>
-            </span>
-          </header>
-          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Active in Period</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">1,472</span>
-          </div>
-        </article>
-
-        <!-- KPI 2: New Customers -->
-        <!-- COMPONENT: card-elevated -->
-        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
-          <header class="flex items-start justify-between gap-gutter-sm">
-            <div>
-              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">New Customers</h2>
-              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">418</p>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Products</h2>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">348</p>
             </div>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label shrink-0">
-              <span data-design-text-token="label-md" class="text-label-md tabular-nums">28.4% share</span>
+              <span data-design-text-token="label-md" class="text-label-md">Active Catalog</span>
             </span>
           </header>
           <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Avg First Bill</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹1,620.00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tracked Variants</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">1,240 SKUs</span>
           </div>
         </article>
 
-        <!-- KPI 3: Repeat Customers -->
+        <!-- KPI 2: Available Stock & Reserved Stock -->
         <!-- COMPONENT: card-elevated -->
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
           <header class="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Repeat Customers</h2>
-              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">1,054</p>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Available Stock</h2>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">8,420</p>
             </div>
             <!-- COMPONENT: badge-success -->
-            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label shrink-0">
-              <span data-design-text-token="label-md" class="text-label-md tabular-nums">71.6%</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label shrink-0">
+              <span data-design-text-token="label-md" class="text-label-md tabular-nums">95.6% ready</span>
             </span>
           </header>
           <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">90-Day Retention</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">74.8%</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Reserved (Rx Orders)</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">385 units</span>
           </div>
         </article>
 
-        <!-- KPI 4: Avg Spending & Purchase Frequency -->
+        <!-- KPI 3: Low-Stock & Out-of-Stock Products -->
         <!-- COMPONENT: card-elevated -->
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
           <header class="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Avg Customer Spend</h2>
-              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">₹2,840.00</p>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Low-Stock Products</h2>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums mt-1">18</p>
             </div>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label shrink-0">
-              <span data-design-text-token="label-md" class="text-label-md tabular-nums">1.84x / yr</span>
+            <!-- COMPONENT: badge-warning -->
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label shrink-0">
+              <span data-design-text-token="label-md" class="text-label-md">Reorder</span>
             </span>
           </header>
           <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Purchase Frequency</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">Every 6.5 mos</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Out of Stock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums">4 SKUs</span>
+          </div>
+        </article>
+
+        <!-- KPI 4: Current Inventory Valuation -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Inventory Valuation</h2>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">₹18,45,200.00</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label shrink-0">
+              <span data-design-text-token="label-md" class="text-label-md">Costing 100%</span>
+            </span>
+          </header>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Retail Value</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹28,40,000.00</span>
           </div>
         </article>
       </section>
 
-      <!-- Row 2: Customer Retention Trends & Customer Spending Trends -->
+      <!-- Row 2: Stock Movement Trends & Stock Ageing -->
       <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
 
-        <!-- Customer Retention Trends -->
-        <article class="xl:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
+        <!-- Stock Movement Trends -->
+        <article class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
           <header class="flex flex-wrap items-center justify-between gap-gutter-md">
             <div>
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Customer Retention Trends</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Repeat visit rate over the last 6 months</p>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Stock Movement Trends</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Units restocked (In) vs. units sold or consumed (Out)</p>
             </div>
 
-            <!-- COMPONENT: tabs-horizontal -->
-            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
-              <div role="tablist" aria-label="Retention Period" class="inline-flex items-center p-1 rounded-sm bg-light-surface-container border border-light-outline-variant gap-1">
-                <button role="tab" id="ret-monthly" aria-selected="true" tabindex="0" onclick="setRetentionMode(&#39;monthly&#39;)" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="text-label-md">Monthly</span>
-                </button>
-                <button role="tab" id="ret-quarterly" aria-selected="false" tabindex="-1" onclick="setRetentionMode(&#39;quarterly&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md" class="text-label-md">Quarterly</span>
-                </button>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Stock In</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-secondary inline-block"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Stock Out</span>
+                </span>
+              </div>
+
+              <!-- COMPONENT: tabs-horizontal -->
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+                <div role="tablist" aria-label="Movement Period" class="inline-flex items-center p-1 rounded-sm bg-light-surface-container border border-light-outline-variant gap-1">
+                  <button role="tab" id="mov-daily" aria-selected="true" tabindex="0" onclick="setMovementMode(&#39;daily&#39;)" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Daily</span>
+                  </button>
+                  <button role="tab" id="mov-weekly" aria-selected="false" tabindex="-1" onclick="setMovementMode(&#39;weekly&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Weekly</span>
+                  </button>
+                </div>
               </div>
             </div>
           </header>
 
           <div class="w-full">
-            <svg viewBox="0 0 540 200" class="w-full h-48 overflow-visible" role="img" aria-label="Line chart showing customer retention rate trend">
-              <defs>
-                <linearGradient id="retAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#022448" stop-opacity="0.12"></stop>
-                  <stop offset="100%" stop-color="#022448" stop-opacity="0.0"></stop>
-                </linearGradient>
-              </defs>
-
+            <svg viewBox="0 0 620 200" class="w-full h-48 overflow-visible" role="img" aria-label="Line chart showing stock in vs stock out trends">
               <g font-size="11" fill="#43474E">
-                <line x1="44" y1="20" x2="524" y2="20" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
-                <text x="36" y="24" text-anchor="end">80%</text>
+                <line x1="44" y1="20" x2="604" y2="20" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
+                <text x="36" y="24" text-anchor="end">150</text>
 
-                <line x1="44" y1="68" x2="524" y2="68" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
-                <text x="36" y="72" text-anchor="end">70%</text>
+                <line x1="44" y1="68" x2="604" y2="68" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
+                <text x="36" y="72" text-anchor="end">100</text>
 
-                <line x1="44" y1="116" x2="524" y2="116" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
-                <text x="36" y="120" text-anchor="end">60%</text>
+                <line x1="44" y1="116" x2="604" y2="116" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
+                <text x="36" y="120" text-anchor="end">50</text>
 
-                <line x1="44" y1="164" x2="524" y2="164" stroke="#D5D8E0"></line>
-                <text x="36" y="168" text-anchor="end">50%</text>
+                <line x1="44" y1="164" x2="604" y2="164" stroke="#D5D8E0"></line>
+                <text x="36" y="168" text-anchor="end">0</text>
               </g>
 
-              <path id="ret-area" d="M 52 80 L 144 74 L 236 62 L 328 58 L 420 50 L 512 44 L 512 164 L 52 164 Z" fill="url(#retAreaGrad)"></path>
-              <path id="ret-line" d="M 52 80 L 144 74 L 236 62 L 328 58 L 420 50 L 512 44" fill="none" stroke="#022448" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path id="mov-in-line" d="M 52 96 L 130 48 L 208 104 L 286 84 L 364 40 L 442 92 L 520 58 L 596 68" fill="none" stroke="#022448" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path id="mov-out-line" d="M 52 108 L 130 98 L 208 92 L 286 102 L 364 88 L 442 82 L 520 90 L 596 78" fill="none" stroke="#555F70" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"></path>
 
-              <g id="ret-dots">
-                <circle cx="52" cy="80" r="3.5" fill="#FFFFFF" stroke="#022448" stroke-width="2"></circle>
-                <circle cx="144" cy="74" r="3.5" fill="#FFFFFF" stroke="#022448" stroke-width="2"></circle>
-                <circle cx="236" cy="62" r="3.5" fill="#FFFFFF" stroke="#022448" stroke-width="2"></circle>
-                <circle cx="328" cy="58" r="3.5" fill="#FFFFFF" stroke="#022448" stroke-width="2"></circle>
-                <circle cx="420" cy="50" r="3.5" fill="#FFFFFF" stroke="#022448" stroke-width="2"></circle>
-                <circle cx="512" cy="44" r="4" fill="#022448" stroke="#FFFFFF" stroke-width="2"></circle>
-              </g>
+              <circle cx="364" cy="40" r="3.5" fill="#FFFFFF" stroke="#022448" stroke-width="2"></circle>
+              <circle cx="596" cy="68" r="4" fill="#022448" stroke="#FFFFFF" stroke-width="2"></circle>
 
-              <g id="ret-x-labels" font-size="11" fill="#43474E">
-                <text x="52" y="186" text-anchor="start">Jul</text>
-                <text x="144" y="186" text-anchor="middle">Aug</text>
-                <text x="236" y="186" text-anchor="middle">Sep</text>
-                <text x="328" y="186" text-anchor="middle">Oct</text>
-                <text x="420" y="186" text-anchor="middle">Nov</text>
-                <text x="512" y="186" text-anchor="end">Dec</text>
+              <g id="mov-x-labels" font-size="11" fill="#43474E">
+                <text x="52" y="186" text-anchor="start">Dec 1</text>
+                <text x="208" y="186" text-anchor="middle">Dec 5</text>
+                <text x="364" y="186" text-anchor="middle">Dec 9</text>
+                <text x="520" y="186" text-anchor="middle">Dec 13</text>
+                <text x="596" y="186" text-anchor="end">Dec 15</text>
               </g>
             </svg>
           </div>
 
-          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6-month retention gain</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">+6.6% (68.2% → 74.8%)</span>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Stock In: <strong class="text-light-on-surface font-medium">+1,180 units</strong> • Stock Out: <strong class="text-light-on-surface font-medium">-951 units</strong></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">Net +229 units</span>
           </footer>
         </article>
 
-        <!-- Customer Spending Trends -->
-        <article class="xl:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
-          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
-            <div>
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Customer Spending Trends</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Average spend per customer (repeat vs. new)</p>
-            </div>
-
-            <div class="flex items-center gap-gutter-md">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
-                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Repeat</span>
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-light-secondary inline-block"></span>
-                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">New</span>
-              </span>
-            </div>
-          </header>
-
-          <div class="w-full">
-            <svg viewBox="0 0 540 200" class="w-full h-48 overflow-visible" role="img" aria-label="Line chart showing repeat vs new customer average spending trends">
-              <g font-size="11" fill="#43474E">
-                <line x1="48" y1="20" x2="524" y2="20" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
-                <text x="40" y="24" text-anchor="end">₹3.6k</text>
-
-                <line x1="48" y1="68" x2="524" y2="68" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
-                <text x="40" y="72" text-anchor="end">₹2.4k</text>
-
-                <line x1="48" y1="116" x2="524" y2="116" stroke="#D5D8E0" stroke-dasharray="3 3"></line>
-                <text x="40" y="120" text-anchor="end">₹1.2k</text>
-
-                <line x1="48" y1="164" x2="524" y2="164" stroke="#D5D8E0"></line>
-                <text x="40" y="168" text-anchor="end">₹0</text>
-              </g>
-
-              <!-- Repeat Customer Spend Line -->
-              <path d="M 56 62 L 147 56 L 238 48 L 329 52 L 420 40 L 512 34" fill="none" stroke="#022448" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-              <!-- New Customer Spend Line -->
-              <path d="M 56 108 L 147 104 L 238 100 L 329 106 L 420 98 L 512 96" fill="none" stroke="#555F70" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"></path>
-
-              <circle cx="512" cy="34" r="4" fill="#022448" stroke="#FFFFFF" stroke-width="2"></circle>
-              <circle cx="512" cy="96" r="4" fill="#555F70" stroke="#FFFFFF" stroke-width="2"></circle>
-
-              <g font-size="11" fill="#43474E">
-                <text x="56" y="186" text-anchor="start">Jul</text>
-                <text x="147" y="186" text-anchor="middle">Aug</text>
-                <text x="238" y="186" text-anchor="middle">Sep</text>
-                <text x="329" y="186" text-anchor="middle">Oct</text>
-                <text x="420" y="186" text-anchor="middle">Nov</text>
-                <text x="512" y="186" text-anchor="end">Dec</text>
-              </g>
-            </svg>
-          </div>
-
-          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Repeat Avg: <strong class="text-light-on-surface font-medium">₹3,260.00</strong></span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">New Avg: <strong class="text-light-on-surface font-medium">₹1,620.00</strong></span>
-          </footer>
-        </article>
-      </section>
-
-      <!-- Row 3: Age Distribution (Recorded Only) & Regular Customers Table -->
-      <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
-
-        <!-- Age Distribution (Recorded Ages Only) -->
+        <!-- Stock Ageing -->
         <article class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
           <header class="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Age Distribution</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Using only recorded customer ages</p>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Stock Ageing</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Inventory age where movement history is available</p>
             </div>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label shrink-0">
-              <span data-design-text-token="label-md" class="text-label-md tabular-nums">81.7% recorded</span>
+              <span data-design-text-token="label-md" class="text-label-md tabular-nums">History 96.4%</span>
             </span>
           </header>
 
           <div class="flex flex-col gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Under 18</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">315</strong> (8.0%)</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">0 – 30 days</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">4,920</strong> units • ₹10,78,000</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                <div class="h-full bg-light-secondary rounded-full" style="width: 8.0%;"></div>
+                <div class="h-full bg-light-primary rounded-full" style="width: 58.4%;"></div>
               </div>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">18 – 30 yrs</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">827</strong> (21.0%)</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">31 – 60 days</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">2,010</strong> units • ₹4,41,000</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                <div class="h-full bg-light-secondary rounded-full" style="width: 21.0%;"></div>
+                <div class="h-full bg-light-secondary rounded-full" style="width: 23.9%;"></div>
               </div>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">31 – 45 yrs</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">1,261</strong> (32.0%)</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">61 – 90 days</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">980</strong> units • ₹2,14,200</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                <div class="h-full bg-light-primary rounded-full" style="width: 32.0%;"></div>
+                <div class="h-full bg-light-tertiary rounded-full" style="width: 11.6%;"></div>
               </div>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">46 – 60 yrs</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">1,064</strong> (27.0%)</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">90+ days (Slow-moving)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-error font-medium">510</strong> units • ₹1,12,000</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                <div class="h-full bg-light-primary rounded-full" style="width: 27.0%;"></div>
-              </div>
-            </div>
-
-            <div class="flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">60+ yrs</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"><strong class="text-light-on-surface font-medium">473</strong> (12.0%)</span>
-              </div>
-              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                <div class="h-full bg-light-tertiary rounded-full" style="width: 12.0%;"></div>
+                <div class="h-full bg-light-error rounded-full" style="width: 6.1%;"></div>
               </div>
             </div>
           </div>
 
           <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recorded profiles</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">3,940 of 4,820 customers</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Capital in 90+ day stock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums">₹1,12,000.00 (6.1%)</span>
           </footer>
         </article>
+      </section>
 
-        <!-- Regular Customers & Purchase Frequency Table -->
-        <article class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded shadow-sm flex flex-col">
-          <header class="p-gutter-xl pb-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+      <!-- Row 3: Fast-Moving & Slow-Moving Products + Restock Attention -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Fast-Moving & Slow-Moving Products -->
+        <article class="xl:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded shadow-sm flex flex-col">
+          <header class="p-gutter-xl pb-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
             <div>
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Regular Customers</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Top repeat buyers by visit frequency and lifetime spend</p>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fast-Moving &amp; Slow-Moving Products</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Stock velocity, days of cover, and valuation by SKU</p>
             </div>
-            <a href="#" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline">
-              <span data-design-text-token="label-lg">View All Customers</span>
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
-            </a>
+
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Product Velocity Filter" class="inline-flex items-center p-1 rounded-sm bg-light-surface-container border border-light-outline-variant gap-1">
+                <button role="tab" id="vel-fast" aria-selected="true" tabindex="0" onclick="setVelocityMode(&#39;fast&#39;)" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Fast-Moving</span>
+                </button>
+                <button role="tab" id="vel-slow" aria-selected="false" tabindex="-1" onclick="setVelocityMode(&#39;slow&#39;)" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Slow-Moving</span>
+                </button>
+              </div>
+            </div>
           </header>
 
           <!-- COMPONENT: table-standard -->
@@ -621,68 +556,124 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <thead>
                 <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">Customer</span>
+                    <span data-design-text-token="label-md">Product</span>
                   </th>
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">ID</span>
+                    <span data-design-text-token="label-md">SKU</span>
                   </th>
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">Visits</span>
+                    <span data-design-text-token="label-md">Available</span>
                   </th>
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">Total Spent</span>
+                    <span data-design-text-token="label-md">15d Sold</span>
                   </th>
                   <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">Last Visit</span>
+                    <span data-design-text-token="label-md">Stock Value</span>
                   </th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-light-outline-variant">
+              <tbody id="velocity-tbody" class="divide-y divide-light-outline-variant">
                 <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Karthik Subramanian</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CUS-4012</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">8</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹28,450.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 14, 2026</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Blue-Cut Anti-Reflective Lens</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">LNS-1042</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">420</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-success text-right tabular-nums"><span data-design-text-token="body-md">312</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹2,58,300.00</span></td>
                 </tr>
                 <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Priya Dharshini</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CUS-3894</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">6</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹21,900.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 12, 2026</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Multi-Purpose Lens Care Solution</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">ACC-2140</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">318</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-success text-right tabular-nums"><span data-design-text-token="body-md">210</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹59,784.00</span></td>
                 </tr>
                 <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Aravindhan R.</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CUS-2910</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">6</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹19,400.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 10, 2026</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Acetate Full-Rim Frame (Tortoise)</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">FRM-2081</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">112</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-success text-right tabular-nums"><span data-design-text-token="body-md">148</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹1,04,160.00</span></td>
                 </tr>
                 <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Meenakshi Sundaram</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CUS-3145</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">5</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹17,850.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 08, 2026</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Daily Silicone Contact Lenses (30pk)</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CNT-0118</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">184</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-success text-right tabular-nums"><span data-design-text-token="body-md">125</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹1,28,800.00</span></td>
                 </tr>
                 <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Senthil Kumar V.</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CUS-1872</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">5</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹15,200.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 05, 2026</span></td>
-                </tr>
-                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Lakshmi Narayanan</span></td>
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CUS-2204</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">4</span></td>
-                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹13,600.00</span></td>
-                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-md">Dec 02, 2026</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Polarized Aviator Sunglasses</span></td>
+                  <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">SUN-1095</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">96</span></td>
+                  <td class="py-3 px-4 font-body text-body-md text-success text-right tabular-nums"><span data-design-text-token="body-md">92</span></td>
+                  <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹1,04,640.00</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
+        </article>
+
+        <!-- Low-Stock & Out-of-Stock Watchlist -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="xl:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
+          <header>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Restock Watchlist</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Critical out-of-stock and low-stock SKUs</p>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Rimless Titanium Frame</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">FRM-4012 • 0 left</p>
+              </div>
+              <!-- COMPONENT: badge-error -->
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label shrink-0">
+                <span data-design-text-token="label-md" class="text-label-md">Out</span>
+              </span>
+            </div>
+
+            <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Toric Monthly Lenses (-2.50)</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">CNT-0840 • 0 left</p>
+              </div>
+              <!-- COMPONENT: badge-error -->
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label shrink-0">
+                <span data-design-text-token="label-md" class="text-label-md">Out</span>
+              </span>
+            </div>
+
+            <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">High-Index 1.67 Blank Lens</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">LNS-5120 • 6 left</p>
+              </div>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label shrink-0">
+                <span data-design-text-token="label-md" class="text-label-md">Low</span>
+              </span>
+            </div>
+
+            <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Kids Flexible TR90 Frame</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">FRM-1190 • 8 left</p>
+              </div>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label shrink-0">
+                <span data-design-text-token="label-md" class="text-label-md">Low</span>
+              </span>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">22 total SKUs flagged</span>
+            <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+              <span data-design-text-token="label-lg">Open Inventory</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
         </article>
       </section>
 
@@ -690,29 +681,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    const retentionData = {
-      monthly: {
-        area: "M 52 80 L 144 74 L 236 62 L 328 58 L 420 50 L 512 44 L 512 164 L 52 164 Z",
-        line: "M 52 80 L 144 74 L 236 62 L 328 58 L 420 50 L 512 44",
-        dots: [
-          { cx: 52, cy: 80 }, { cx: 144, cy: 74 }, { cx: 236, cy: 62 },
-          { cx: 328, cy: 58 }, { cx: 420, cy: 50 }, { cx: 512, cy: 44 }
-        ],
-        labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    const movementData = {
+      daily: {
+        inLine: "M 52 96 L 130 48 L 208 104 L 286 84 L 364 40 L 442 92 L 520 58 L 596 68",
+        outLine: "M 52 108 L 130 98 L 208 92 L 286 102 L 364 88 L 442 82 L 520 90 L 596 78",
+        labels: ["Dec 1", "Dec 5", "Dec 9", "Dec 13", "Dec 15"]
       },
-      quarterly: {
-        area: "M 52 98 L 205 84 L 358 68 L 512 44 L 512 164 L 52 164 Z",
-        line: "M 52 98 L 205 84 L 358 68 L 512 44",
-        dots: [
-          { cx: 52, cy: 98 }, { cx: 205, cy: 84 }, { cx: 358, cy: 68 }, { cx: 512, cy: 44 }
-        ],
-        labels: ["Q1 '26", "Q2 '26", "Q3 '26", "Q4 '26", "", ""]
+      weekly: {
+        inLine: "M 52 84 L 188 64 L 324 72 L 460 44 L 596 52",
+        outLine: "M 52 100 L 188 94 L 324 88 L 460 80 L 596 72",
+        labels: ["Wk 46", "Wk 47", "Wk 48", "Wk 49", "Wk 50"]
       }
     };
 
-    function setRetentionMode(mode) {
-      ["monthly", "quarterly"].forEach((m) => {
-        const btn = document.getElementById("ret-" + m);
+    function setMovementMode(mode) {
+      ["daily", "weekly"].forEach((m) => {
+        const btn = document.getElementById("mov-" + m);
+        const active = m === mode;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+        btn.className = active
+          ? "px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label shadow-sm transition-colors duration-state-change ease-state-change"
+          : "px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change ease-state-change";
+      });
+      const d = movementData[mode];
+      document.getElementById("mov-in-line").setAttribute("d", d.inLine);
+      document.getElementById("mov-out-line").setAttribute("d", d.outLine);
+      const xTexts = document.getElementById("mov-x-labels").querySelectorAll("text");
+      d.labels.forEach((lbl, i) => {
+        if (xTexts[i]) xTexts[i].textContent = lbl;
+      });
+    }
+
+    const velocityDatasets = {
+      fast: [
+        { name: "Blue-Cut Anti-Reflective Lens", sku: "LNS-1042", avail: "420", sold: "312", val: "₹2,58,300.00", cls: "text-success" },
+        { name: "Multi-Purpose Lens Care Solution", sku: "ACC-2140", avail: "318", sold: "210", val: "₹59,784.00", cls: "text-success" },
+        { name: "Acetate Full-Rim Frame (Tortoise)", sku: "FRM-2081", avail: "112", sold: "148", val: "₹1,04,160.00", cls: "text-success" },
+        { name: "Daily Silicone Contact Lenses (30pk)", sku: "CNT-0118", avail: "184", sold: "125", val: "₹1,28,800.00", cls: "text-success" },
+        { name: "Polarized Aviator Sunglasses", sku: "SUN-1095", avail: "96", sold: "92", val: "₹1,04,640.00", cls: "text-success" }
+      ],
+      slow: [
+        { name: "Vintage Gold Round Wire Frame", sku: "FRM-0914", avail: "64", sold: "2", val: "₹57,600.00", cls: "text-warning" },
+        { name: "Bifocal Mineral Glass Lens", sku: "LNS-0412", avail: "88", sold: "3", val: "₹39,600.00", cls: "text-warning" },
+        { name: "Clip-On Polarized Flip Shield", sku: "ACC-0771", avail: "140", sold: "4", val: "₹28,000.00", cls: "text-warning" },
+        { name: "Hard Shell Velvet Case (Burgundy)", sku: "ACC-0318", avail: "215", sold: "5", val: "₹25,800.00", cls: "text-warning" },
+        { name: "Oversized Cat-Eye Fashion Frame", sku: "FRM-1508", avail: "42", sold: "1", val: "₹46,200.00", cls: "text-light-error" }
+      ]
+    };
+
+    function setVelocityMode(mode) {
+      ["fast", "slow"].forEach((m) => {
+        const btn = document.getElementById("vel-" + m);
         const active = m === mode;
         btn.setAttribute("aria-selected", active ? "true" : "false");
         btn.setAttribute("tabindex", active ? "0" : "-1");
@@ -721,18 +741,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           : "px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change ease-state-change";
       });
 
-      const d = retentionData[mode];
-      document.getElementById("ret-area").setAttribute("d", d.area);
-      document.getElementById("ret-line").setAttribute("d", d.line);
-      document.getElementById("ret-dots").innerHTML = d.dots.map((pt, i) => {
-        const isLast = i === d.dots.length - 1;
-        return `<circle cx="${pt.cx}" cy="${pt.cy}" r="${isLast ? 4 : 3.5}" fill="${isLast ? '#022448' : '#FFFFFF'}" stroke="${isLast ? '#FFFFFF' : '#022448'}" stroke-width="2" />`;
-      }).join("");
-
-      const xTexts = document.getElementById("ret-x-labels").querySelectorAll("text");
-      d.labels.forEach((lbl, i) => {
-        if (xTexts[i]) xTexts[i].textContent = lbl;
-      });
+      document.getElementById("velocity-tbody").innerHTML = velocityDatasets[mode].map((item) => `
+        <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">${item.name}</span></td>
+          <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">${item.sku}</span></td>
+          <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">${item.avail}</span></td>
+          <td class="py-3 px-4 font-body text-body-md ${item.cls} text-right tabular-nums"><span data-design-text-token="body-md">${item.sold}</span></td>
+          <td class="py-3 px-4 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">${item.val}</span></td>
+        </tr>
+      `).join("");
     }
   </script>
 
