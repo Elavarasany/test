@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prescription &amp; Product Orders — NMK Opticals POS</title>
+  <title>Customer Details — NMK Opticals POS</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -221,11 +221,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
             <span data-design-text-token="label-md">New sale</span>
           </a>
-          <a href="#prescription-orders" aria-current="page" class="inline-flex items-center gap-1 px-2.5 py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap">
+          <a href="#prescription-orders" class="inline-flex items-center gap-1 px-2.5 py-gutter-sm rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
             <span data-design-text-token="label-md">Prescription orders</span>
           </a>
-          <a href="#customer-details" class="inline-flex items-center gap-1 px-2.5 py-gutter-sm rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+          <a href="#customer-details" aria-current="page" class="inline-flex items-center gap-1 px-2.5 py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
             <span data-design-text-token="label-md">Customer details</span>
           </a>
@@ -267,280 +267,297 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Page Header -->
       <section class="flex flex-wrap items-start justify-between gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">POS · Optical Delivery</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Customer Management</span>
           <h1 class="font-headline text-headline-lg text-light-on-surface text-balance">
-            <span data-design-text-token="headline-lg">Prescription &amp; product orders</span>
+            <span data-design-text-token="headline-lg">Customer Details</span>
           </h1>
           <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
-            <span data-design-text-token="body-md">Track eyeglasses, power sunglasses, and optical lens purchases from checkout through collection.</span>
+            <span data-design-text-token="body-md">Purchase activity, registered customer records, and independent eye-test visits.</span>
           </p>
         </div>
 
         <div class="flex items-center gap-gutter-md">
-          <span id="last-synced-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Updated just now</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Updated just now</span>
           <!-- COMPONENT: button-secondary -->
-          <button id="refresh-orders-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
             <span data-design-text-token="label-lg">Refresh</span>
           </button>
         </div>
       </section>
 
-      <!-- Status Filter Tabs & Separated Activity View -->
+      <!-- Section Tabs -->
       <section class="flex flex-wrap items-center justify-between gap-gutter-md">
         <!-- COMPONENT: tabs-with-icon -->
         <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
-          <div role="tablist" aria-label="Order status filters" class="flex flex-wrap items-center gap-gutter-sm">
-            <button role="tab" id="tab-pending" data-status-tab="pending" aria-selected="true" aria-controls="panel-orders" tabindex="0" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
-              <span data-design-text-token="label-lg">Pending</span>
+          <div role="tablist" aria-label="Customer sections" class="flex flex-wrap items-center gap-gutter-sm">
+            <button role="tab" id="tab-purchases" data-customer-tab="purchases" aria-selected="true" aria-controls="panel-customers" tabindex="0" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg">Purchases</span>
               <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm tabular-nums">
-                <span data-design-text-token="label-sm">2</span>
+                <span data-design-text-token="label-sm">4</span>
               </span>
             </button>
 
-            <button role="tab" id="tab-delivery" data-status-tab="delivery" aria-selected="false" aria-controls="panel-orders" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
-              <span data-design-text-token="label-lg">For Delivery</span>
+            <button role="tab" id="tab-customers" data-customer-tab="customers" aria-selected="false" aria-controls="panel-customers" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg">Customers</span>
               <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm tabular-nums">
-                <span data-design-text-token="label-sm">0</span>
+                <span data-design-text-token="label-sm">4</span>
               </span>
             </button>
 
-            <button role="tab" id="tab-completed" data-status-tab="completed" aria-selected="false" aria-controls="panel-orders" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
-              <span data-design-text-token="label-lg">Completed</span>
+            <button role="tab" id="tab-eye-tests" data-customer-tab="eye-tests" aria-selected="false" aria-controls="panel-customers" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">Eye Test History</span>
               <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm tabular-nums">
                 <span data-design-text-token="label-sm">0</span>
               </span>
             </button>
           </div>
         </div>
-
-        <!-- Secondary View: Customer Activity (separated from status filters) -->
-        <button id="tab-activity" data-status-tab="activity" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">manage_accounts</span>
-          <span data-design-text-token="label-lg">Customer Activity</span>
-        </button>
       </section>
 
-      <!-- Search & Summary Toolbar -->
-      <section class="flex flex-wrap items-center justify-between gap-gutter-md">
-        <!-- COMPONENT: searchbar-standard -->
-        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="relative flex items-center w-full max-w-md rounded border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant pl-gutter-md pointer-events-none" aria-hidden="true">search</span>
-          <input id="order-search-input" type="search" aria-label="Search order, invoice, customer or phone" placeholder="Search order, invoice, customer or phone" class="w-full border-0 bg-transparent py-gutter-sm pl-gutter-sm pr-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
-          <button type="submit" aria-label="Submit search" class="sr-only">
-            <span class="material-symbols-outlined" aria-hidden="true">search</span>
-          </button>
-        </form>
+      <!-- Section Toolbar: Title + Period Filter + Integrated Search -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-0.5">
+          <h2 id="section-heading" class="font-headline text-title-md text-light-on-surface">
+            <span data-design-text-token="title-md">Purchase customers</span>
+          </h2>
+          <p id="customer-count-summary" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            <span data-design-text-token="body-sm">4 of 4 customers with online orders or completed POS sales</span>
+          </p>
+        </div>
 
-        <span id="order-count-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-          Showing 2 pending orders
-        </span>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Period Filter -->
+          <div class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs">
+            <select id="period-filter" aria-label="Filter by time period" class="border-0 bg-transparent py-1 pl-0 pr-gutter-xl font-label text-label-lg text-light-on-surface focus:ring-0 cursor-pointer">
+              <option value="all" selected>All Time</option>
+              <option value="month">This Month</option>
+              <option value="week">Last 7 Days</option>
+            </select>
+          </div>
+
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="relative flex items-center w-72 rounded border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant pl-gutter-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="customer-search-input" type="search" aria-label="Search name, phone or customer ID" placeholder="Search name, phone or ID" class="w-full border-0 bg-transparent py-gutter-sm pl-gutter-sm pr-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Submit search" class="sr-only">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            </button>
+          </form>
+        </div>
       </section>
 
-      <!-- Orders Data Table -->
-      <section id="panel-orders" role="tabpanel" aria-labelledby="tab-pending">
+      <!-- Customers Data Table -->
+      <section id="panel-customers" role="tabpanel" aria-labelledby="tab-purchases">
         <!-- COMPONENT: table-interactive -->
         <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
           <table class="w-full border-collapse text-left">
             <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
               <tr>
-                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant">
-                  <span data-design-text-token="label-md">Order / Invoice</span>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant whitespace-nowrap">
+                  <span data-design-text-token="label-md">Customer ID</span>
                 </th>
-                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant">
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant whitespace-nowrap">
                   <span data-design-text-token="label-md">Customer</span>
                 </th>
-                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant">
-                  <span data-design-text-token="label-md">Products</span>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant whitespace-nowrap">
+                  <span data-design-text-token="label-md">Phone</span>
                 </th>
-                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right">
-                  <span data-design-text-token="label-md">Total</span>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant whitespace-nowrap">
+                  <span data-design-text-token="label-md">Purchase Mode</span>
                 </th>
-                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right">
-                  <span data-design-text-token="label-md">Paid</span>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right whitespace-nowrap">
+                  <span data-design-text-token="label-md">Online</span>
                 </th>
-                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right">
-                  <span data-design-text-token="label-md">Balance</span>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right whitespace-nowrap">
+                  <span data-design-text-token="label-md">POS Sales</span>
                 </th>
-                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right">
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right whitespace-nowrap">
+                  <span data-design-text-token="label-md">Total Spent</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right whitespace-nowrap">
+                  <span data-design-text-token="label-md">Pending</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right whitespace-nowrap">
+                  <span data-design-text-token="label-md">Wallet</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-light-on-surface-variant text-right whitespace-nowrap">
                   <span data-design-text-token="label-md">Action</span>
                 </th>
               </tr>
             </thead>
-            <tbody id="orders-tbody" class="divide-y divide-light-outline-variant">
+            <tbody id="customers-tbody" class="divide-y divide-light-outline-variant">
 
-              <!-- Row 1: NMK-DO-000002 -->
-              <tr data-order-row data-status="pending" data-search="nmk-do-000002 nmk/2026-27/000005 elavarasan 9629013209 ogle power sunglasses" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change align-top">
+              <!-- Row 1: NMK-0001 -->
+              <tr data-customer-row data-tab="purchases customers" data-search="nmk-0001 elavarasan 9629013209 offline" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
                 <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">NMK-DO-000002</span>
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">NMK/2026-27/000005</span>
-                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">NMK-0001</span>
                 </td>
-
                 <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Elavarasan</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">96290 13209</span>
-                  </div>
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Elavarasan</span>
                 </td>
-
-                <td class="px-gutter-lg py-gutter-lg">
-                  <div class="flex flex-col gap-gutter-sm">
-                    <div class="flex flex-col gap-0.5">
-                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Ogle</span>
-                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Power Sunglasses · Qty 1</span>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-gutter-sm">
-                      <button type="button" data-toggle-detail="power-2" aria-expanded="false" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
-                        <span class="material-symbols-outlined text-title-md transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
-                        <span data-design-text-token="label-md">Power details</span>
-                      </button>
-                    </div>
-
-                    <div id="power-2" hidden class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low">
-                      <div class="grid grid-cols-2 gap-gutter-md">
-                        <div class="flex flex-col gap-0.5">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Right Eye (OD)</span>
-                          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">SPH -1.25 · CYL -0.50 · 90°</span>
-                        </div>
-                        <div class="flex flex-col gap-0.5">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Left Eye (OS)</span>
-                          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">SPH -1.50 · CYL -0.25 · 85°</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">96290 13209</span>
                 </td>
-
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Offline</span>
+                  </span>
+                </td>
                 <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">₹4,999.00</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">0</span>
                 </td>
-
                 <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">₹4,999.00</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">2</span>
                 </td>
-
                 <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
-                  <div class="inline-flex flex-col items-end gap-gutter-xs">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₹0.00</span>
-                    <!-- COMPONENT: badge-success -->
-                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
-                      <span data-design-text-token="label-sm">Paid</span>
-                    </span>
-                  </div>
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface tabular-nums">₹5,947.10</span>
                 </td>
-
                 <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
-                  <!-- COMPONENT: button-with-icon -->
-                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
-                    <span data-design-text-token="label-lg">Mark for Delivery</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₹0.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-success tabular-nums">₹499.90</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <!-- COMPONENT: button-secondary -->
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                    <span data-design-text-token="label-lg">View Details</span>
                   </button>
                 </td>
               </tr>
 
-              <!-- Row 2: NMK-DO-000001 -->
-              <tr data-order-row data-status="pending" data-search="nmk-do-000001 nmk/2026-27/000003 naveen 7856984512 puma optical lenses" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change align-top">
+              <!-- Row 2: NMK-0004 -->
+              <tr data-customer-row data-tab="purchases customers" data-search="nmk-0004 kishore 9678526587 offline" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
                 <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">NMK-DO-000001</span>
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">NMK/2026-27/000003</span>
-                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">NMK-0004</span>
                 </td>
-
                 <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Naveen</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">78569 84512</span>
-                  </div>
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Kishore</span>
                 </td>
-
-                <td class="px-gutter-lg py-gutter-lg">
-                  <div class="flex flex-col gap-gutter-sm">
-                    <div class="flex flex-col gap-0.5">
-                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Puma</span>
-                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Optical Lenses · Qty 1</span>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-gutter-sm">
-                      <button type="button" data-toggle-detail="power-1" aria-expanded="false" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
-                        <span class="material-symbols-outlined text-title-md transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
-                        <span data-design-text-token="label-md">Power details</span>
-                      </button>
-
-                      <button type="button" data-toggle-detail="lens-1" aria-expanded="false" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
-                        <span class="material-symbols-outlined text-title-md transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
-                        <span data-design-text-token="label-md">Lens details</span>
-                      </button>
-                    </div>
-
-                    <div id="power-1" hidden class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low">
-                      <div class="grid grid-cols-2 gap-gutter-md">
-                        <div class="flex flex-col gap-0.5">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Right Eye (OD)</span>
-                          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">SPH -0.75 · CYL 0.00 · —</span>
-                        </div>
-                        <div class="flex flex-col gap-0.5">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Left Eye (OS)</span>
-                          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">SPH -1.00 · CYL -0.25 · 180°</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div id="lens-1" hidden class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low">
-                      <div class="flex flex-wrap items-center gap-gutter-lg">
-                        <div class="flex flex-col gap-0.5">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Index &amp; Coating</span>
-                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">1.56 Single Vision · Blue-Cut Anti-Reflective</span>
-                        </div>
-                        <div class="flex flex-col gap-0.5">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Fitting PD</span>
-                          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">63 mm</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">96785 26587</span>
                 </td>
-
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Offline</span>
+                  </span>
+                </td>
                 <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">₹810.00</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">0</span>
                 </td>
-
                 <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">₹810.00</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">1</span>
                 </td>
-
                 <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
-                  <div class="inline-flex flex-col items-end gap-gutter-xs">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₹0.00</span>
-                    <!-- COMPONENT: badge-success -->
-                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
-                      <span data-design-text-token="label-sm">Paid</span>
-                    </span>
-                  </div>
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface tabular-nums">₹15.00</span>
                 </td>
-
                 <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
-                  <!-- COMPONENT: button-with-icon -->
-                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
-                    <span data-design-text-token="label-lg">Mark for Delivery</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₹0.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₹0.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <!-- COMPONENT: button-secondary -->
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                    <span data-design-text-token="label-lg">View Details</span>
                   </button>
                 </td>
               </tr>
 
-              <!-- Empty State Row (hidden by default when pending orders are visible) -->
+              <!-- Row 3: NMK-0003 -->
+              <tr data-customer-row data-tab="purchases customers" data-search="nmk-0003 naveen 7856984512 offline" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">NMK-0003</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Naveen</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">78569 84512</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Offline</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">0</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">1</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface tabular-nums">₹810.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₹0.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₹0.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <!-- COMPONENT: button-secondary -->
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                    <span data-design-text-token="label-lg">View Details</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4: NMK-0002 -->
+              <tr data-customer-row data-tab="purchases customers" data-search="nmk-0002 segar 8754962356 offline" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">NMK-0002</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Segar</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">87549 62356</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Offline</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">0</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">1</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface tabular-nums">₹699.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">₹0.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-success tabular-nums">₹34.95</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <!-- COMPONENT: button-secondary -->
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                    <span data-design-text-token="label-lg">View Details</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Empty State Row -->
               <tr id="empty-state-row" hidden>
-                <td colspan="7" class="px-gutter-lg py-section text-center">
+                <td colspan="10" class="px-gutter-lg py-section text-center">
                   <div class="flex flex-col items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">inbox</span>
-                    <span id="empty-state-title" data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">No orders in this view</span>
-                    <span id="empty-state-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Orders ready for delivery or collection will appear here.</span>
+                    <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">No records found</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Matching customer or eye-test records will appear here.</span>
                   </div>
                 </td>
               </tr>
@@ -555,19 +572,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      const searchInput = document.getElementById('order-search-input');
-      const rows = Array.from(document.querySelectorAll('[data-order-row]'));
+      const searchInput = document.getElementById('customer-search-input');
+      const rows = Array.from(document.querySelectorAll('[data-customer-row]'));
       const emptyRow = document.getElementById('empty-state-row');
-      const summary = document.getElementById('order-count-summary');
-      const tabButtons = Array.from(document.querySelectorAll('[data-status-tab]'));
-      let activeTab = 'pending';
+      const summarySpan = document.querySelector('#customer-count-summary span');
+      const headingSpan = document.querySelector('#section-heading span');
+      const tabButtons = Array.from(document.querySelectorAll('[data-customer-tab]'));
+      let activeTab = 'purchases';
+
+      const tabMeta = {
+        purchases: {
+          title: 'Purchase customers',
+          desc: (n) => `${n} of 4 customers with online orders or completed POS sales`,
+        },
+        customers: {
+          title: 'Registered customers',
+          desc: (n) => `${n} of 4 registered customer profiles`,
+        },
+        'eye-tests': {
+          title: 'Eye test history',
+          desc: (n) => `${n} independent eye-test visits recorded`,
+        },
+      };
 
       function updateVisibleRows() {
         const query = (searchInput.value || '').trim().toLowerCase();
         let visibleCount = 0;
 
         rows.forEach((row) => {
-          const matchesTab = row.dataset.status === activeTab;
+          const tabs = (row.dataset.tab || '').split(' ');
+          const matchesTab = tabs.includes(activeTab);
           const matchesQuery = !query || row.dataset.search.includes(query);
           const show = matchesTab && matchesQuery;
           row.hidden = !show;
@@ -575,22 +609,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
 
         emptyRow.hidden = visibleCount > 0;
-        const label = activeTab === 'activity' ? 'activity records' : `${activeTab} orders`;
-        summary.textContent = `Showing ${visibleCount} ${label}`;
+        const meta = tabMeta[activeTab];
+        headingSpan.textContent = meta.title;
+        summarySpan.textContent = meta.desc(visibleCount);
       }
 
       tabButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          activeTab = btn.dataset.statusTab;
+          activeTab = btn.dataset.customerTab;
           tabButtons.forEach((other) => {
             const isSelected = other === btn;
             other.setAttribute('aria-selected', String(isSelected));
+            const badge = other.querySelector('[data-component-id="badge-numeric"]');
             if (isSelected) {
               other.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
               other.classList.add('bg-light-primary', 'text-light-on-primary');
+              if (badge) {
+                badge.classList.remove('bg-light-surface-container-high');
+                badge.classList.add('bg-light-surface-container-lowest');
+              }
             } else {
               other.classList.remove('bg-light-primary', 'text-light-on-primary');
               other.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
+              if (badge) {
+                badge.classList.remove('bg-light-surface-container-lowest');
+                badge.classList.add('bg-light-surface-container-high');
+              }
             }
           });
           updateVisibleRows();
@@ -598,20 +642,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       searchInput.addEventListener('input', updateVisibleRows);
-
-      document.querySelectorAll('[data-toggle-detail]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.toggleDetail);
-          if (!target) return;
-          const expanded = btn.getAttribute('aria-expanded') === 'true';
-          btn.setAttribute('aria-expanded', String(!expanded));
-          target.hidden = expanded;
-          const icon = btn.querySelector('.material-symbols-outlined');
-          if (icon) {
-            icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(90deg)';
-          }
-        });
-      });
     })();
   </script>
 
