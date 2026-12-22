@@ -28,7 +28,12 @@ function isRecent(created) {
 }
 
 function isFresherEligible(text) {
-  return /\b(fresher|freshers|entry[- ]level|graduate trainee|graduate engineer trainee|software engineer trainee|new grad|recent graduate|campus hire|0\s*(?:-|to)\s*1\s*(?:years?|yrs?)|0\s*(?:-|to)\s*2\s*(?:years?|yrs?)|1\s*(?:-|to)\s*2\s*(?:years?|yrs?))\b/i.test(text);
+  const value = String(text || "");
+  const explicitlyFreshGraduate = /\\b(fresher|freshers|entry[- ]level|graduate trainee|graduate engineer trainee|software engineer trainee|new grad|recent graduate|campus hire)\\b/i.test(value);
+  const zeroToOneYear = /\\b0\\s*(?:-|to)\\s*1\\s*(?:years?|yrs?)\\b/i.test(value);
+  const zeroToTwoYears = /\\b0\\s*(?:-|to)\\s*2\\s*(?:years?|yrs?)\\b/i.test(value);
+  // A 0–2 year listing is accepted only when it also explicitly welcomes fresh graduates.
+  return explicitlyFreshGraduate || zeroToOneYear || (zeroToTwoYears && explicitlyFreshGraduate);
 }
 
 function scoreJob(title, description) {
