@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="A personal dashboard to organise Java and backend job openings, applications, interviews and follow-ups.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script>
@@ -127,7 +127,7 @@ button,select,input,textarea{font:inherit}
 <script>
 (function(){
 'use strict';
-const KEY='job-search-desk-v1';
+const KEY='job-search-desk-v1';\nconst PIPELINE_STAGES=['Saved','Applied','Assessment','Interview Scheduled','Interview Completed','Selected','Rejected','Withdrawn'];
 const SUPABASE_URL='https://fzbdvhifwmqzrmdxqwnt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_8BO_w4r42xONYJvUz-W9nA_Vhw_jREz';
 const $=id=>document.getElementById(id);
