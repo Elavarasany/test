@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<title>Job Search Desk | Personal Application Tracker</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="description" content="A personal dashboard to organise Java and backend job openings, applications, interviews and follow-ups."><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#f6f7f8;--panel:#fff;--ink:#17202b;--muted:#687382;--line:#e6e9ed;--navy:#172b4d;--blue:#315efb;--blue-soft:#edf2ff;--green:#16845b;--amber:#a96808;--red:#bd4545;--shadow:0 8px 28px #17202b0a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:26px 30px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}.brand h1{font-size:19px;line-height:1.2;margin:0;letter-spacing:-.5px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:650;font-size:12px}.btn.primary{background:var(--navy);border-color:var(--navy);color:white}.btn:hover{filter:brightness(.97)}.hero{background:var(--navy);color:#fff;border-radius:16px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px}.hero h2{font-size:21px;margin:0 0 5px;letter-spacing:-.6px}.hero p{margin:0;color:#d5deec;font-size:13px}.schedule{border:1px solid #ffffff35;border-radius:10px;padding:10px 13px;white-space:nowrap;color:#eaf0fb;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:16px 18px}.stat .label{font-size:12px;color:var(--muted);font-weight:600}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:6px}.stat small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}.panel{padding:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h3{font-size:15px;margin:0}.muted{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.field{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 10px;color:var(--ink);min-width:0}.filters input{flex:1;min-width:170px}.filters select{min-width:130px}.job-list{display:flex;flex-direction:column;gap:10px}.job{border:1px solid var(--line);border-radius:11px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.job:hover{border-color:#c9d3e5}.job h4{margin:0;font-size:14px}.company{font-weight:600;margin-top:3px}.meta{display:flex;gap:7px 13px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.tag{background:#f1f3f6;color:#536071;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:650}.tag.score{background:#eaf7f1;color:#18724f}.job-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.status{border:0;border-radius:6px;padding:6px 8px;font-size:10px;font-weight:700;background:#f1f3f6;color:#4c5868;max-width:160px}.job-actions a{font-size:11px;color:var(--blue);font-weight:700;text-decoration:none}.job-actions button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:3px}.side-stack{display:flex;flex-direction:column;gap:14px}.pipeline{display:flex;flex-direction:column;gap:12px}.pipe-row{display:flex;justify-content:space-between;align-items:center;font-size:12px}.pipe-row span:first-child{color:var(--muted)}.pipe-row b{font-size:13px}.bar{height:5px;border-radius:8px;background:#edf0f3;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}.empty{padding:35px 12px;text-align:center;color:var(--muted);font-size:12px}.hint{background:#f7f8fa;border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--muted);font-size:11px;line-height:1.6}.hint b{color:var(--ink)}.foot{margin-top:18px;text-align:center;color:#8b95a2;font-size:10px}
+dialog{border:0;border-radius:15px;padding:0;width:min(620px,calc(100% - 28px));box-shadow:0 24px 80px #10182835}dialog::backdrop{background:#10182870}.modal{padding:21px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h3{margin:0;font-size:16px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.form-group{display:flex;flex-direction:column;gap:5px}.form-group.full{grid-column:1/-1}.form-group label{font-size:11px;font-weight:700;color:#526071}.form-group input,.form-group select,.form-group textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff}.form-group textarea{min-height:65px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side-stack{display:grid;grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.app{padding:17px 13px 35px}.top{align-items:flex-start;flex-direction:column}.hero{align-items:flex-start;flex-direction:column;padding:19px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.side-stack{grid-template-columns:1fr}.job{grid-template-columns:1fr}.job-actions{flex-direction:row;align-items:center;justify-content:space-between}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="mark">JD</div><div><h1>Job Search Desk</h1><p>Your personal job hunt, organised.</p></div></div>
+ <div class="top-actions">
+  <button class="btn" id="importBtn">Import daily jobs</button><button class="btn" id="exportBtn">Export backup</button><button class="btn primary" id="addBtn">＋ Add job</button>
+  <input type="file" id="fileInput" accept=".json,.csv,application/json,text/csv" hidden>
+ </div>
+</header>
+<section class="hero"><div><h2>Make every application count.</h2><p>Find the right role. Track every follow-up. Keep moving.</p></div><div class="schedule">◷ Daily job search · Around 8:00 AM IST</div></section>
+<section class="stats">
+ <div class="stat"><div class="label">Matching openings saved</div><strong id="totalCount">0</strong><small>Jobs in your tracker</small></div>
+ <div class="stat"><div class="label">Applications sent</div><strong id="appliedCount">0</strong><small>Applied and beyond</small></div>
+ <div class="stat"><div class="label">Interviews</div><strong id="interviewCount">0</strong><small>Scheduled or completed</small></div>
+ <div class="stat"><div class="label">Offers</div><strong id="offerCount">0</strong><small>Selected</small></div>
+</section>
+<div class="layout">
+ <main class="panel">
+  <div class="panel-head"><div><h3>Job openings</h3><div class="muted" style="font-size:11px;margin-top:3px">Your saved roles from the daily search and other sources.</div></div><span class="tag" id="visibleCount">0 results</span></div>
+  <div class="filters"><input class="field" id="search" placeholder="Search role, company, skills…"><select class="field" id="statusFilter"><option value="">All statuses</option></select><select class="field" id="cityFilter"><option value="">All locations</option><option>Chennai</option><option>Bengaluru</option></select><select class="field" id="sort"><option value="new">Newest first</option><option value="score">Best match</option><option value="company">Company A–Z</option></select></div>
+  <div class="job-list" id="jobList"><div class="empty">No jobs saved yet. Add a job or import the daily job list.</div></div>
+ </main>
+ <aside class="side-stack">
+  <section class="panel"><div class="panel-head"><h3>Application pipeline</h3></div><div class="pipeline" id="pipeline"></div></section>
+  <section class="panel"><div class="panel-head"><h3>Your search criteria</h3></div><div class="tags"><span class="tag">Java / Backend</span><span class="tag">Fresher · 0–1 yr</span><span class="tag">Chennai</span><span class="tag">Bengaluru</span><span class="tag">₹3.5 LPA+</span><span class="tag">Match 70%+</span><span class="tag">Last 24 hours</span></div><div class="hint" style="margin-top:13px"><b>Daily delivery</b><br>The existing ChatGPT job-search schedule sends the daily openings here in chat. Import that list to add it to this browser-based tracker. Automatic website syncing needs a connected database/API; this static page does not silently receive ChatGPT messages.</div></section>
+  <section class="panel"><div class="panel-head"><h3>Data & privacy</h3></div><div class="hint">Your tracker is saved in this browser using local storage. Export a JSON backup regularly. Data will not automatically sync between devices or browsers.</div><button class="btn" id="clearBtn" style="margin-top:12px;width:100%">Clear all tracker data</button></section>
+ </aside>
+</div>
+<div class="foot">JOB SEARCH DESK · Built for a focused Java/backend job search</div>
+</div>
+<dialog id="jobDialog"><form class="modal" id="jobForm">
+ <div class="modal-head"><h3 id="dialogTitle">Add a job</h3><button type="button" class="btn" id="closeDialog">✕</button></div>
+ <input type="hidden" id="jobId">
+ <div class="form-grid">
+  <div class="form-group"><label for="role">Job title *</label><input id="role" required placeholder="Java Backend Developer"></div>
+  <div class="form-group"><label for="company">Company *</label><input id="company" required placeholder="Company name"></div>
+  <div class="form-group"><label for="city">Location</label><select id="city"><option>Chennai</option><option>Bengaluru</option><option>Remote</option><option>Other</option></select></div>
+  <div class="form-group"><label for="salary">Salary</label><input id="salary" placeholder="₹3.5–5 LPA"></div>
+  <div class="form-group"><label for="posted">Posted date</label><input id="posted" type="date"></div>
+  <div class="form-group"><label for="score">Match score (0–100)</label><input id="score" type="number" min="0" max="100" placeholder="75"></div>
+  <div class="form-group"><label for="status">Application status</label><select id="status"></select></div>
+  <div class="form-group"><label for="source">Source portal</label><input id="source" placeholder="LinkedIn, Naukri, Indeed…"></div>
+  <div class="form-group full"><label for="link">Application URL</label><input id="link" type="url" placeholder="https://…"></div>
+  <div class="form-group full"><label for="skills">Skills / requirements</label><input id="skills" placeholder="Java, Spring Boot, REST APIs, MySQL"></div>
+  <div class="form-group full"><label for="notes">Notes / follow-up / interview details</label><textarea id="notes" placeholder="Recruiter details, interview date, next action…"></textarea></div>
+ </div>
+ <div class="modal-actions"><button type="button" class="btn" id="cancelDialog">Cancel</button><button type="submit" class="btn primary">Save job</button></div>
+</form></dialog>
+<script>
+(function(){
+const KEY='job-search-desk-v1';
+const STATUSES=['Saved','Applied','Assessment','Interview Scheduled','Interview Completed','Selected','Rejected','Withdrawn'];
+const $=id=>document.getElementById(id);
+let jobs=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(jobs));render()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateVal(v){if(!v)return '';let d=new Date(v+'T00:00:00');return isNaN(d)?'':d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+function options(){ $('status').innerHTML=STATUSES.map(s=>'<option>'+s+'</option>').join('');$('statusFilter').innerHTML='<option value="">All statuses</option>'+STATUSES.map(s=>'<option>'+s+'</option>').join('')}
+function render(){
+ const status=$('statusFilter').value,city=$('cityFilter').value,q=$('search').value.trim().toLowerCase(),sort=$('sort').value;
+ let list=jobs.filter(j=>(!status||j.status===status)&&(!city||j.city===city)&&(!q||[j.role,j.company,j.city,j.skills,j.source,j.notes].join(' ').toLowerCase().includes(q)));
+ list.sort((a,b)=>sort==='score'?(Number(b.score)||0)-(Number(a.score)||0):sort==='company'?a.company.localeCompare(b.company):(b.created||'').localeCompare(a.created||''));
+ $('visibleCount').textContent=list.length+' results';
+ $('jobList').innerHTML=list.length?list.map(j=>'<article class="job"><div><h4>'+esc(j.role)+'</h4><div class="company">'+esc(j.company)+'</div><div class="meta"><span>⌖ '+esc(j.city||'Location not set')+'</span><span>₹ '+esc(j.salary||'Salary undisclosed')+'</span><span>Posted '+esc(dateVal(j.posted)||'—')+'</span><span>'+esc(j.source||'Source not set')+'</span></div><div class="tags">'+(j.score!==''&&j.score!=null?'<span class="tag score">'+esc(j.score)+'% match</span>':'')+(j.skills?'<span class="tag">'+esc(j.skills)+'</span>':'')+'</div>'+(j.notes?'<div class="muted" style="font-size:11px;margin-top:8px">'+esc(j.notes)+'</div>':'')+'</div><div class="job-actions"><select class="status" data-status="'+esc(j.id)+'">'+STATUSES.map(s=>'<option '+(j.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'+(j.link?'<a href="'+esc(j.link)+'" target="_blank" rel="noopener">Open job ↗</a>':'<span class="muted" style="font-size:10px">No link</span>')+'<button data-edit="'+esc(j.id)+'">Edit</button><button data-delete="'+esc(j.id)+'">Delete</button></div></article>').join(''):'<div class="empty">No matching jobs. Try changing the filters or add a new opening.</div>';
+ const count=s=>jobs.filter(j=>j.status===s).length;
+ $('totalCount').textContent=jobs.length;$('appliedCount').textContent=jobs.filter(j=>['Applied','Assessment','Interview Scheduled','Interview Completed','Selected','Rejected','Withdrawn'].includes(j.status)).length;$('interviewCount').textContent=jobs.filter(j=>['Interview Scheduled','Interview Completed'].includes(j.status)).length;$('offerCount').textContent=count('Selected');
+ $('pipeline').innerHTML=STATUSES.map(s=>{let n=count(s),pct=jobs.length?Math.round(n/jobs.length*100):0;return '<div><div class="pipe-row"><span>'+s+'</span><b>'+n+'</b></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'}).join('');
+}
+function openForm(j){
+ $('jobForm').reset();$('jobId').value=j?.id||'';$('dialogTitle').textContent=j?'Edit job':'Add a job';
+ ['role','company','city','salary','posted','score','status','source','link','skills','notes'].forEach(k=>{if(j&&j[k]!=null)$(k).value=j[k]});
+ if(!j){$('city').value='Chennai';$('status').value='Saved';$('posted').value=new Date().toISOString().slice(0,10)}
+ $('jobDialog').showModal()
+}
+function saveForm(e){
+ e.preventDefault();let id=$('jobId').value;let data={id:id||('job-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),role:$('role').value.trim(),company:$('company').value.trim(),city:$('city').value,salary:$('salary').value.trim(),posted:$('posted').value,score:$('score').value,status:$('status').value,source:$('source').value.trim(),link:$('link').value.trim(),skills:$('skills').value.trim(),notes:$('notes').value.trim(),created:new Date().toISOString()};
+ if(id){let i=jobs.findIndex(j=>j.id===id);if(i>=0)data.created=jobs[i].created;jobs=jobs.map(j=>j.id===id?data:j)}else jobs.unshift(data);
+ $('jobDialog').close();persist()
+}
+function addImported(items){
+ let added=0;
+ items.forEach(raw=>{let j={role:raw.role||raw.title||raw.job_title||'',company:raw.company||raw.employer||'',city:raw.city||raw.location||'',salary:raw.salary||raw.salary_range||'',posted:raw.posted||raw.posted_date||raw.date||'',score:raw.score??raw.match_score??'',status:raw.status||'Saved',source:raw.source||raw.portal||'',link:raw.link||raw.url||raw.apply_url||'',skills:Array.isArray(raw.skills)?raw.skills.join(', '):(raw.skills||raw.required_skills||''),notes:raw.notes||'',created:new Date().toISOString()};
+ if(!j.role||!j.company)return;
+ let exists=jobs.some(x=>x.role.toLowerCase()===j.role.toLowerCase()&&x.company.toLowerCase()===j.company.toLowerCase()&&x.city.toLowerCase()===j.city.toLowerCase());
+ if(!exists){j.id='job-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);jobs.unshift(j);added++}
+ });persist();alert(added+' new job(s) imported. Duplicates and incomplete rows were skipped.')
+}
+$('addBtn').onclick=()=>openForm();$('closeDialog').onclick=$('cancelDialog').onclick=()=>$('jobDialog').close();$('jobForm').onsubmit=saveForm;
+['search','statusFilter','cityFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('jobList').addEventListener('change',e=>{let id=e.target.dataset.status;if(id){let j=jobs.find(x=>x.id===id);if(j){j.status=e.target.value;persist()}}});
+$('jobList').addEventListener('click',e=>{let edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){let j=jobs.find(x=>x.id===edit);if(j)openForm(j)}if(del&&confirm('Delete this job from your tracker?')){jobs=jobs.filter(x=>x.id!==del);persist()}});
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(jobs,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='job-search-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let txt=await f.text(),data;if(f.name.toLowerCase().endsWith('.csv')){let lines=txt.split(/\r?\n/).filter(Boolean),heads=lines.shift().split(',').map(x=>x.trim().toLowerCase());data=lines.map(line=>{let vals=line.split(',');return Object.fromEntries(heads.map((h,i)=>[h,(vals[i]||'').trim().replace(/^"|"$/g,'')]))})}else{data=JSON.parse(txt);if(!Array.isArray(data))data=data.jobs||data.openings||[]}addImported(data)}catch(err){alert('Could not read that file. Import a JSON array or a CSV with headers such as role, company, city, salary, posted, score, source, link, skills.')}e.target.value=''};
+$('clearBtn').onclick=()=>{if(confirm('Permanently clear all jobs saved in this browser? Export a backup first if needed.')){jobs=[];persist()}};
+options();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
