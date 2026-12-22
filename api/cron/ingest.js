@@ -140,7 +140,7 @@ function toCandidate(job) {
   const combined = title + " " + description;
   const min = Number(job.salary_min);
   const max = Number(job.salary_max);
-  const advertised = job.salary_is_predicted === 0 || job.salary_is_predicted === false;
+  const advertised = String(job.salary_is_predicted) === "0" || job.salary_is_predicted === false;
   if (!title || !company || !city || !job.redirect_url) return null;
   if (!isRecent(job.created)) return null;
   if (!advertised || !Number.isFinite(min) || min < MIN_SALARY) return null;
