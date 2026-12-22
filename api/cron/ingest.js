@@ -40,9 +40,8 @@ function isFresherEligible(text) {
 }
 
 function isRemoteListing(text) {
-  return /\\b(remote|work from home|wfh)\\b/i.test(String(text || ""));
-}
-function scoreJob(title, description) {
+  return /\b(remote|work from home|wfh)\b/i.test(String(text || ""));
+}function scoreJob(title, description) {
   const t = String(title || "").toLowerCase();
   const d = String(description || "").toLowerCase();
   const all = t + " " + d;
