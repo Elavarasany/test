@@ -49,7 +49,22 @@ button,select,input,textarea{font:inherit}
 </style>
 </head>
 <body class="bg-light-background text-light-on-surface font-body antialiased">
-<div class="min-h-screen flex flex-col">
+<section id="authGate" class="min-h-screen flex items-center justify-center bg-light-background p-gutter-md">
+ <div class="w-full max-w-md bg-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm">
+  <div class="flex items-center gap-gutter-md mb-gutter-lg"><div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-title text-title-md">JD</div><div><h1 class="font-headline text-headline-md">Job Search Desk</h1><p class="text-body-sm text-light-on-surface-variant">Private application tracker</p></div></div>
+  <h2 class="font-headline text-headline-md mb-gutter-xs">Sign in</h2>
+  <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">Sign in to access your saved jobs and application history from any device.</p>
+  <form id="loginForm" class="flex flex-col gap-gutter-md">
+   <label class="flex flex-col gap-gutter-xs"><span class="text-label-md">Email address</span><input id="loginEmail" type="email" autocomplete="username" required class="rounded border border-light-outline-variant px-gutter-md py-gutter-sm" placeholder="you@example.com"></label>
+   <label class="flex flex-col gap-gutter-xs"><span class="text-label-md">Password</span><input id="loginPassword" type="password" autocomplete="current-password" required class="rounded border border-light-outline-variant px-gutter-md py-gutter-sm" placeholder="Your password"></label>
+   <p id="authMessage" role="status" class="text-body-sm text-light-error" aria-live="polite"></p>
+   <button id="loginSubmit" type="submit" class="w-full rounded bg-light-primary text-light-on-primary text-label-lg py-gutter-sm">Sign in securely</button>
+   <button id="resetPasswordBtn" type="button" class="text-body-sm text-info hover:underline">Forgot password? Send a reset link</button>
+  </form>
+  <p class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant text-body-sm text-light-on-surface-variant">This tracker is restricted to its authorised account. New public registrations are disabled.</p>
+ </div>
+</section>
+<div id="appShell" class="min-h-screen flex flex-col" hidden>
 <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
  <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
   <div class="flex items-center gap-gutter-md">
@@ -60,6 +75,7 @@ button,select,input,textarea{font:inherit}
    <div class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant mr-gutter-sm"><span class="material-symbols-outlined text-body-md">schedule</span><span class="text-label-sm">Daily search · 8:00 AM IST</span></div>
    <button id="importBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-lg hover:bg-light-surface-container-low">Import daily jobs</button>
    <button id="exportBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-lg hover:bg-light-surface-container-low">Export backup</button>
+   <span id="signedInEmail" class="text-body-sm text-light-on-surface-variant hidden sm:inline"></span><button id="signOutBtn" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-label-lg hover:bg-light-surface-container-low">Sign out</button>
    <button id="openAddJobBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container"><span class="material-symbols-outlined">add</span>Add job</button>
    <input type="file" id="fileInput" accept=".json,.csv,application/json,text/csv" hidden>
   </div>
@@ -96,7 +112,7 @@ button,select,input,textarea{font:inherit}
     <div><dt class="text-label-md text-light-on-surface-variant">Match & freshness</dt><dd class="text-body-md">70%+ match · posted within the last 24 hours</dd></div>
     <div><dt class="text-label-md text-light-on-surface-variant">Daily search schedule</dt><dd class="text-body-md tabular-nums">Every day around 8:00 AM IST</dd></div>
    </dl><footer class="pt-gutter-sm border-t border-light-outline-variant text-body-sm text-light-on-surface-variant">Criteria are maintained in your scheduled ChatGPT job search.</footer></article>
-   <article class="bg-white border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md"><header><h2 class="font-headline text-headline-md">Data &amp; privacy</h2></header><p class="text-body-md text-light-on-surface-variant">This personal tracker stores jobs in this browser only. It has no public account or sign-in feature. Export a JSON backup regularly if you need to move your data to another device.</p><footer class="pt-gutter-sm border-t border-light-outline-variant flex justify-end"><button id="clearTrackerBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-white text-light-error border border-light-outline-variant text-label-lg hover:bg-light-error-container">Clear all tracker data</button></footer></article>
+   <article class="bg-white border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md"><header><h2 class="font-headline text-headline-md">Cloud data &amp; privacy</h2></header><p class="text-body-md text-light-on-surface-variant">Your jobs and application statuses are stored in Supabase and protected by account-based database policies. You can sign in from another device. Export a JSON backup periodically as an extra safeguard.</p><footer class="pt-gutter-sm border-t border-light-outline-variant flex justify-end"><button id="clearTrackerBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-white text-light-error border border-light-outline-variant text-label-lg hover:bg-light-error-container">Clear all tracker data</button></footer></article>
   </aside>
  </div>
 </main>
@@ -123,15 +139,69 @@ button,select,input,textarea{font:inherit}
   </form>
  </div>
 </div>
-<script>
-(function(){
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm';
+(async function(){
+
 'use strict';
 const KEY='job-search-desk-v1';
+const SUPABASE_URL='https://fzbdvhifwmqzrmdxqwnt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_8BO_w4r42xONYJvUz-W9nA_Vhw_jREz';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const PIPELINE_STAGES=['Saved','Applied','Assessment','Interview Scheduled','Interview Completed','Selected','Rejected','Withdrawn'];
 const $=id=>document.getElementById(id);
-let jobs=loadJobs();
-function loadJobs(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(jobs));render()}
+let currentUser=null;
+let jobs=[];
+async function loadJobs(){
+ const {data,error}=await supabase.from('job_openings').select('*').order('posted',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});
+ if(error)throw error;
+ jobs=(data||[]).map(r=>({id:r.id,role:r.role,company:r.company,city:r.city,salary:r.salary,posted:r.posted||'',score:r.score??'',status:r.status||'Saved',source:r.source,link:r.link,skills:Array.isArray(r.skills)?r.skills.join(', '):(r.skills||''),notes:r.notes,created:r.created_at}));
+}
+async function persist(){
+ const rows=jobs.map(j=>({id:j.id,user_id:currentUser.id,role:j.role,company:j.company,city:j.city||'',salary:j.salary||'',posted:j.posted||null,score:j.score===''||j.score==null?null:Number(j.score),status:j.status||'Saved',source:j.source||'',link:j.link||'',skills:Array.isArray(j.skills)?j.skills:String(j.skills||'').split(',').map(s=>s.trim()).filter(Boolean),notes:j.notes||'',updated_at:new Date().toISOString()}));
+ if(rows.length){const {error}=await supabase.from('job_openings').upsert(rows,{onConflict:'id'});if(error){alert('Could not save changes to the cloud: '+error.message);return}}
+ render();
+}
+async function showSignedInApp(user){
+ currentUser=user;
+ $('authGate').hidden=true;
+ $('appShell').hidden=false;
+ $('signedInEmail').textContent=user.email||'Signed in';
+ try{
+  await loadJobs();
+  const localBackup=JSON.parse(localStorage.getItem(KEY)||'[]');
+  if(jobs.length===0&&Array.isArray(localBackup)&&localBackup.length&&confirm('A browser backup with '+localBackup.length+' job(s) was found. Import it into your Supabase account now?')){
+   jobs=localBackup.map(j=>({...j,id:crypto.randomUUID()}));
+   await persist();
+  }else render();
+ }catch(error){
+  $('authGate').hidden=false;$('appShell').hidden=true;
+  $('authMessage').textContent='Could not load your cloud jobs: '+(error.message||'Unknown error');
+ }
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('authMessage').textContent='Signing in…';$('loginSubmit').disabled=true;
+ const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+ $('loginSubmit').disabled=false;
+ if(error)$('authMessage').textContent=error.message;
+});
+$('resetPasswordBtn').addEventListener('click',async()=>{
+ const email=$('loginEmail').value.trim();
+ if(!email){$('authMessage').textContent='Enter your email address first.';return}
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ $('authMessage').textContent=error?error.message:'If this email belongs to your account, a password-reset link has been sent.';
+});
+$('signOutBtn').addEventListener('click',async()=>{
+ const {error}=await supabase.auth.signOut();
+ if(error)alert('Sign out failed: '+error.message);
+});
+supabase.auth.onAuthStateChange((_event,session)=>{
+ if(session?.user)showSignedInApp(session.user);
+ else{$('appShell').hidden=true;$('authGate').hidden=false;currentUser=null;jobs=[];}
+});
+const {data:{session:initialSession},error:sessionError}=await supabase.auth.getSession();
+if(sessionError)$('authMessage').textContent=sessionError.message;
+if(initialSession?.user)await showSignedInApp(initialSession.user);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function parseDate(v){if(!v)return null;const d=new Date(v);return Number.isNaN(d.getTime())?null:d}
 function displayDate(v){const d=parseDate(v);return d?d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):(v||'—')}
@@ -151,20 +221,20 @@ function openModal(job){$('addJobForm').reset();$('jobId').value=job?.id||'';$('
 if(job){$('newRoleInput').value=job.role||'';$('newCompanyInput').value=job.company||'';$('newLocationInput').value=normalizedCity(job.city||job.location);$('newSalaryInput').value=job.salary||'';$('newDateInput').value=job.posted||'';$('newScoreInput').value=job.score??'';$('newStatusInput').value=job.status||'Saved';$('newSkillsInput').value=job.skills||'';$('newSourceInput').value=job.source||'';$('newLinkInput').value=job.link||'';$('newNotesInput').value=job.notes||''}
 $('addJobModal').hidden=false;$('newRoleInput').focus()}
 function closeModal(){$('addJobModal').hidden=true}
-function saveJob(e){e.preventDefault();const id=$('jobId').value;const old=jobs.find(j=>j.id===id);const job={id:id||'job-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),role:$('newRoleInput').value.trim(),company:$('newCompanyInput').value.trim(),city:$('newLocationInput').value,salary:$('newSalaryInput').value.trim(),posted:$('newDateInput').value,score:$('newScoreInput').value,status:$('newStatusInput').value,skills:$('newSkillsInput').value.trim(),source:$('newSourceInput').value.trim(),link:$('newLinkInput').value.trim(),notes:$('newNotesInput').value.trim(),created:old?.created||new Date().toISOString()};if(!job.role||!job.company)return;if(old)jobs=jobs.map(j=>j.id===id?job:j);else jobs.unshift(job);closeModal();persist()}
-function importJobs(items){let added=0,updated=0;items.forEach(raw=>{const j={role:raw.role||raw.title||raw.job_title||'',company:raw.company||raw.employer||'',city:normalizedCity(raw.city||raw.location),salary:raw.salary||raw.salary_range||'',posted:raw.posted||raw.posted_date||raw.date||'',score:raw.score??raw.match_score??'',status:PIPELINE_STAGES.includes(raw.status)?raw.status:'Saved',source:raw.source||raw.portal||'',link:raw.link||raw.url||raw.apply_url||'',skills:Array.isArray(raw.skills)?raw.skills.join(', '):(raw.skills||raw.required_skills||''),notes:raw.notes||'',created:new Date().toISOString()};if(!j.role||!j.company)return;const old=jobs.find(x=>(j.link&&x.link===j.link)||((x.role||'').toLowerCase()===j.role.toLowerCase()&&(x.company||'').toLowerCase()===j.company.toLowerCase()&&normalizedCity(x.city||x.location)===j.city));if(old){old.salary=j.salary||old.salary;old.posted=j.posted||old.posted;old.score=j.score!==''?j.score:old.score;old.skills=j.skills||old.skills;old.source=j.source||old.source;old.link=j.link||old.link;old.notes=j.notes||old.notes;updated++}else{j.id='job-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);jobs.unshift(j);added++}});persist();alert(added+' new job(s) imported. '+updated+' existing job(s) refreshed; application statuses were preserved.')}
+async function saveJob(e){e.preventDefault();const id=$('jobId').value;const old=jobs.find(j=>j.id===id);const job={id:id||crypto.randomUUID(),role:$('newRoleInput').value.trim(),company:$('newCompanyInput').value.trim(),city:$('newLocationInput').value,salary:$('newSalaryInput').value.trim(),posted:$('newDateInput').value,score:$('newScoreInput').value,status:$('newStatusInput').value,skills:$('newSkillsInput').value.trim(),source:$('newSourceInput').value.trim(),link:$('newLinkInput').value.trim(),notes:$('newNotesInput').value.trim(),created:old?.created||new Date().toISOString()};if(!job.role||!job.company)return;if(old)jobs=jobs.map(j=>j.id===id?job:j);else jobs.unshift(job);closeModal();await persist()}
+async function importJobs(items){let added=0,updated=0;items.forEach(raw=>{const j={role:raw.role||raw.title||raw.job_title||'',company:raw.company||raw.employer||'',city:normalizedCity(raw.city||raw.location),salary:raw.salary||raw.salary_range||'',posted:raw.posted||raw.posted_date||raw.date||'',score:raw.score??raw.match_score??'',status:PIPELINE_STAGES.includes(raw.status)?raw.status:'Saved',source:raw.source||raw.portal||'',link:raw.link||raw.url||raw.apply_url||'',skills:Array.isArray(raw.skills)?raw.skills.join(', '):(raw.skills||raw.required_skills||''),notes:raw.notes||'',created:new Date().toISOString()};if(!j.role||!j.company)return;const old=jobs.find(x=>(j.link&&x.link===j.link)||((x.role||'').toLowerCase()===j.role.toLowerCase()&&(x.company||'').toLowerCase()===j.company.toLowerCase()&&normalizedCity(x.city||x.location)===j.city));if(old){old.salary=j.salary||old.salary;old.posted=j.posted||old.posted;old.score=j.score!==''?j.score:old.score;old.skills=j.skills||old.skills;old.source=j.source||old.source;old.link=j.link||old.link;old.notes=j.notes||old.notes;updated++}else{j.id=crypto.randomUUID();jobs.unshift(j);added++}});await persist();alert(added+' new job(s) imported. '+updated+' existing job(s) refreshed; application statuses were preserved.')}
 $('openAddJobBtn').addEventListener('click',()=>openModal());$('closeAddJobBtn').addEventListener('click',closeModal);$('cancelAddJobBtn').addEventListener('click',closeModal);$('addJobForm').addEventListener('submit',saveJob);
 $('addJobModal').addEventListener('click',e=>{if(e.target===$('addJobModal'))closeModal()});
 $('searchInput').addEventListener('input',renderJobs);['statusFilter','locationFilter','sortFilter'].forEach(id=>$(id).addEventListener('change',render));
 $('pipelineList').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b)return;$('statusFilter').value=$('statusFilter').value===b.dataset.stage?'all':b.dataset.stage;render()});
 $('jobsList').addEventListener('change',e=>{const id=e.target.dataset.jobId;if(!id)return;const j=jobs.find(x=>x.id===id);if(j){j.status=e.target.value;persist()}});
-$('jobsList').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const j=jobs.find(x=>x.id===edit.dataset.edit);if(j)openModal(j)}if(del&&confirm('Delete this job from your tracker?')){jobs=jobs.filter(x=>x.id!==del.dataset.delete);persist()}});
+$('jobsList').addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const j=jobs.find(x=>x.id===edit.dataset.edit);if(j)openModal(j)}if(del&&confirm('Delete this job from your cloud tracker?')){const id=del.dataset.delete;const {error}=await supabase.from('job_openings').delete().eq('id',id).eq('user_id',currentUser.id);if(error){alert('Delete failed: '+error.message);return}jobs=jobs.filter(x=>x.id!==id);render()}});
 $('resetFiltersBtn').addEventListener('click',()=>{$('searchInput').value='';$('statusFilter').value='all';$('locationFilter').value='all';$('sortFilter').value='newest';render()});
 $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(jobs,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='job-search-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)});
 $('importBtn').addEventListener('click',()=>$('fileInput').click());
 $('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{let data;if(f.name.toLowerCase().endsWith('.csv')){const rows=(await f.text()).split(/\r?\n/).filter(Boolean),headers=rows.shift().split(',').map(x=>x.trim().toLowerCase());data=rows.map(line=>{const vals=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[];return Object.fromEntries(headers.map((h,i)=>[h,(vals[i]||'').replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"')]))})}else data=JSON.parse(await f.text());if(!Array.isArray(data))data=data.jobs||data.openings||[];if(!Array.isArray(data))throw Error('Expected array');importJobs(data)}catch(err){alert('Could not read this file. Import a JSON array or CSV with role and company columns.')}e.target.value=''});
-$('clearTrackerBtn').addEventListener('click',()=>{if(confirm('Permanently clear all jobs saved in this browser? Export a backup first if needed.')){jobs=[];persist()}});
-options();render();
+$('clearTrackerBtn').addEventListener('click',async()=>{if(confirm('Permanently delete all jobs from your Supabase account? Export a backup first if needed.')){const {error}=await supabase.from('job_openings').delete().eq('user_id',currentUser.id);if(error){alert('Clear failed: '+error.message);return}jobs=[];render()}});
+setupOptions();render();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
 </script>
