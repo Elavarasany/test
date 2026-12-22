@@ -75,7 +75,7 @@ button,select,input,textarea{font:inherit}
    <div class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant mr-gutter-sm"><span class="material-symbols-outlined text-body-md">schedule</span><span class="text-label-sm">Daily search · 8:00 AM IST</span></div>
    <button id="importBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-lg hover:bg-light-surface-container-low">Import daily jobs</button>
    <button id="exportBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-lg hover:bg-light-surface-container-low">Export backup</button>
-   <span id="signedInEmail" class="text-body-sm text-light-on-surface-variant hidden sm:inline"></span><button id="signOutBtn" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-label-lg hover:bg-light-surface-container-low">Sign out</button>
+   <span id="signedInEmail" class="text-body-sm text-light-on-surface-variant sm:inline"></span><button id="signOutBtn" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-label-lg hover:bg-light-surface-container-low">Sign out</button>
    <button id="openAddJobBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container"><span class="material-symbols-outlined">add</span>Add job</button>
    <input type="file" id="fileInput" accept=".json,.csv,application/json,text/csv" hidden>
   </div>
@@ -195,9 +195,9 @@ $('signOutBtn').addEventListener('click',async()=>{
  const {error}=await supabase.auth.signOut();
  if(error)alert('Sign out failed: '+error.message);
 });
-supabase.auth.onAuthStateChange((_event,session)=>{
- if(session?.user)showSignedInApp(session.user);
- else{$('appShell').hidden=true;$('authGate').hidden=false;currentUser=null;jobs=[];}
+supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_IN'&&session?.user)showSignedInApp(session.user);
+ if(event==='SIGNED_OUT'){$('appShell').hidden=true;$('authGate').hidden=false;currentUser=null;jobs=[];}
 });
 const {data:{session:initialSession},error:sessionError}=await supabase.auth.getSession();
 if(sessionError)$('authMessage').textContent=sessionError.message;
@@ -232,7 +232,7 @@ $('jobsList').addEventListener('click',async e=>{const edit=e.target.closest('[d
 $('resetFiltersBtn').addEventListener('click',()=>{$('searchInput').value='';$('statusFilter').value='all';$('locationFilter').value='all';$('sortFilter').value='newest';render()});
 $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(jobs,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='job-search-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)});
 $('importBtn').addEventListener('click',()=>$('fileInput').click());
-$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{let data;if(f.name.toLowerCase().endsWith('.csv')){const rows=(await f.text()).split(/\r?\n/).filter(Boolean),headers=rows.shift().split(',').map(x=>x.trim().toLowerCase());data=rows.map(line=>{const vals=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[];return Object.fromEntries(headers.map((h,i)=>[h,(vals[i]||'').replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"')]))})}else data=JSON.parse(await f.text());if(!Array.isArray(data))data=data.jobs||data.openings||[];if(!Array.isArray(data))throw Error('Expected array');importJobs(data)}catch(err){alert('Could not read this file. Import a JSON array or CSV with role and company columns.')}e.target.value=''});
+$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{let data;if(f.name.toLowerCase().endsWith('.csv')){const rows=(await f.text()).split(/\r?\n/).filter(Boolean),headers=rows.shift().split(',').map(x=>x.trim().toLowerCase());data=rows.map(line=>{const vals=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[];return Object.fromEntries(headers.map((h,i)=>[h,(vals[i]||'').replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"')]))})}else data=JSON.parse(await f.text());if(!Array.isArray(data))data=data.jobs||data.openings||[];if(!Array.isArray(data))throw Error('Expected array');await importJobs(data)}catch(err){alert('Could not read this file. Import a JSON array or CSV with role and company columns.')}e.target.value=''});
 $('clearTrackerBtn').addEventListener('click',async()=>{if(confirm('Permanently delete all jobs from your Supabase account? Export a backup first if needed.')){const {error}=await supabase.from('job_openings').delete().eq('user_id',currentUser.id);if(error){alert('Clear failed: '+error.message);return}jobs=[];render()}});
 setupOptions();render();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
