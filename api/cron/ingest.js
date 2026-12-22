@@ -2,12 +2,14 @@ const SEARCH_TERMS = [
   "java developer",
   "spring boot developer",
   "java backend developer",
-  "software engineer trainee"
+  "software engineer",
+  "software developer",
+  "full stack developer"
 ];
 const CITIES = ["Chennai", "Bengaluru"];
 const MIN_SALARY = 350000;
-const MIN_SCORE = 70;
-const MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const MIN_SCORE = 60;
+const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 function send(res, status, body) {
   res.status(status).setHeader("Content-Type", "application/json");
@@ -29,11 +31,16 @@ function isRecent(created) {
 
 function isFresherEligible(text) {
   const value = String(text || "");
-  const explicitlyFreshGraduate = /\\b(fresher|freshers|entry[- ]level|graduate trainee|graduate engineer trainee|software engineer trainee|new grad|recent graduate|campus hire)\\b/i.test(value);
-  const zeroToOneYear = /\\b0\\s*(?:-|to)\\s*1\\s*(?:years?|yrs?)\\b/i.test(value);
-  const zeroToTwoYears = /\\b0\\s*(?:-|to)\\s*2\\s*(?:years?|yrs?)\\b/i.test(value);
-  // A 0–2 year listing is accepted only when it also explicitly welcomes fresh graduates.
+  const explicitlyFreshGraduate = /\b(fresher|freshers|entry[- ]level|graduate trainee|graduate engineer trainee|software engineer trainee|new grad|recent graduate|campus hire)\b/i.test(value);
+  const zeroToOneYear = /\b0\s*(?:-|to)\s*1\s*(?:years?|yrs?)\b/i.test(value);
+  const zeroToTwoYears = /\b0\s*(?:-|to)\s*2\s*(?:years?|yrs?)\b/i.test(value);
+  const oneToTwoYears = /\b1\s*(?:-|to)\s*2\s*(?:years?|yrs?)\b/i.test(value);
+  if (oneToTwoYears && !explicitlyFreshGraduate && !zeroToOneYear) return false;
   return explicitlyFreshGraduate || zeroToOneYear || (zeroToTwoYears && explicitlyFreshGraduate);
+}
+
+function isRemoteListing(text) {
+  return /\b(remote[- ]only|fully remote|work from home|wfh|100% remote|remote position)\b/i.test(String(text || ""));
 }
 
 function scoreJob(title, description) {
@@ -43,15 +50,17 @@ function scoreJob(title, description) {
   let score = 0;
   if (/\bjava\b/.test(t)) score += 25;
   else if (/\bjava\b/.test(d)) score += 18;
-  if (/spring\s*boot/.test(all)) score += 20;
-  if (/\b(backend|back-end|server[- ]side|api developer)\b/.test(t)) score += 15;
-  else if (/\b(rest api|restful|microservices)\b/.test(d)) score += 10;
-  if (/\b(rest api|restful api|web services)\b/.test(all)) score += 10;
-  if (/\b(hibernate|jpa)\b/.test(all)) score += 8;
-  if (/\b(mysql|postgresql|postgres|tidb|sql)\b/.test(all)) score += 8;
-  if (/\b(spring security|jwt|oauth)\b/.test(all)) score += 5;
-  if (/\b(react|javascript)\b/.test(all)) score += 3;
-  if (/\b(software engineer|associate software engineer|java developer|backend developer)\b/.test(t)) score += 8;
+  if (/spring\s*boot/.test(all)) score += 18;
+  if (/\b(backend|back-end|server[- ]side|api developer)\b/.test(t)) score += 12;
+  else if (/\b(rest api|restful|microservices|backend)\b/.test(d)) score += 8;
+  if (/\b(rest api|restful api|web services)\b/.test(all)) score += 8;
+  if (/\b(hibernate|jpa)\b/.test(all)) score += 7;
+  if (/\b(mysql|postgresql|postgres|tidb|sql)\b/.test(all)) score += 7;
+  if (/\b(spring security|jwt|oauth)\b/.test(all)) score += 4;
+  if (/\b(react|javascript)\b/.test(all)) score += 4;
+  if (/\b(software engineer|associate software engineer|software developer|java developer|backend developer|application developer)\b/.test(t)) score += 8;
+  if (/\b(full[- ]stack)\b/.test(t)) score += 8;
+  if (/\bmicroservices\b/.test(all)) score += 5;
   return Math.min(100, score);
 }
 
@@ -127,6 +136,7 @@ async function fetchAdzuna(term, city) {
     where: city,
     sort_by: "date",
     sort_direction: "down",
+    max_days_old: "7",
     "content-type": "application/json"
   });
   const url = "https://api.adzuna.com/v1/api/jobs/in/search/1?" + params.toString();
@@ -149,6 +159,7 @@ function toCandidate(job) {
   if (!title || !company || !city || !job.redirect_url) return null;
   if (!isRecent(job.created)) return null;
   if (!advertised || !Number.isFinite(min) || min < MIN_SALARY) return null;
+  if (isRemoteListing(combined)) return null;
   if (!isFresherEligible(combined)) return null;
   const score = scoreJob(title, description);
   if (score < MIN_SCORE) return null;
@@ -180,21 +191,28 @@ module.exports = async function handler(req, res) {
   try {
     const collected = [];
     const sourceErrors = [];
+    const searches = [];
     for (const city of CITIES) {
       for (const term of SEARCH_TERMS) {
-        try {
-          const jobs = await fetchAdzuna(term, city);
-          jobs.forEach(function (job) {
-            const candidate = toCandidate(job);
-            if (candidate && !collected.some(function (item) { return sameJob(item, candidate); })) collected.push(candidate);
-          });
-        } catch (error) {
-          sourceErrors.push({ city: city, term: term, error: error.message });
-        }
+        searches.push({ city: city, term: term });
       }
     }
+    const results = await Promise.all(searches.map(async function (search) {
+      try {
+        return { search: search, jobs: await fetchAdzuna(search.term, search.city) };
+      } catch (error) {
+        return { search: search, error: error.message, jobs: [] };
+      }
+    }));
+    results.forEach(function (result) {
+      if (result.error) sourceErrors.push({ city: result.search.city, term: result.search.term, error: result.error });
+      result.jobs.forEach(function (job) {
+        const candidate = toCandidate(job);
+        if (candidate && !collected.some(function (item) { return sameJob(item, candidate); })) collected.push(candidate);
+      });
+    });
 
-    if (sourceErrors.length === CITIES.length * SEARCH_TERMS.length) {
+    if (sourceErrors.length === searches.length) {
       return send(res, 502, { error: "All Adzuna searches failed", details: sourceErrors });
     }
 
@@ -239,17 +257,19 @@ module.exports = async function handler(req, res) {
     return send(res, 200, {
       ok: true,
       source: "Adzuna",
-      searches: CITIES.length * SEARCH_TERMS.length - sourceErrors.length,
+      searches: searches.length - sourceErrors.length,
       sourceErrors: sourceErrors,
       qualifyingFound: collected.length,
       inserted: inserted,
       refreshed: refreshed,
       filters: {
-        postedWithinHours: 24,
+        postedWithinDays: 7,
         minimumAdvertisedSalaryINR: MIN_SALARY,
         minimumMatchScore: MIN_SCORE,
         cities: CITIES,
-        fresherEligibilityRequired: true
+        remoteJobsExcluded: true,
+        fresherEligibilityRequired: true,
+        includedRoleFamilies: ["Java/backend", "software engineering", "software development", "full stack", "application development"]
       }
     });
   } catch (error) {
