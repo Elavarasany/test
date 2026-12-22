@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f7f5">
 <title>Job Search Desk | Personal Application Tracker</title>
-<!-- Static GitHub Pages entry point; data is stored in this browser. -->
+<!-- Job Search Desk with optional authenticated Supabase cloud sync. -->
 <link rel="manifest" href="manifest.webmanifest"><meta name="description" content="A personal dashboard to organise Java and backend job openings, applications, interviews and follow-ups."><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--bg:#f6f7f8;--panel:#fff;--ink:#17202b;--muted:#687382;--line:#e6e9ed;--navy:#172b4d;--blue:#315efb;--blue-soft:#edf2ff;--green:#16845b;--amber:#a96808;--red:#bd4545;--shadow:0 8px 28px #17202b0a}
@@ -18,11 +18,11 @@ dialog{border:0;border-radius:15px;padding:0;width:min(620px,calc(100% - 28px));
 <header class="top">
  <div class="brand"><div class="mark">JD</div><div><h1>Job Search Desk</h1><p>Your personal job hunt, organised.</p></div></div>
  <div class="top-actions">
-  <button class="btn" id="importBtn">Import file</button><button class="btn" id="pasteBtn">Paste daily jobs</button><button class="btn" id="exportBtn">Export backup</button><button class="btn primary" id="addBtn">＋ Add job</button>
+  <button class="btn" id="authBtn">Sign in to sync</button><button class="btn" id="importBtn">Import file</button><button class="btn" id="pasteBtn">Paste daily jobs</button><button class="btn" id="exportBtn">Export backup</button><button class="btn primary" id="addBtn">＋ Add job</button>
   <input type="file" id="fileInput" accept=".json,.csv,application/json,text/csv" hidden>
  </div>
 </header>
-<section class="hero"><div><h2>Make every application count.</h2><p>Find the right role. Track every follow-up. Keep moving.</p></div><div class="schedule">◷ Daily job search · Around 8:00 AM IST</div></section>
+<section class="hero"><div><h2>Make every application count.</h2><p>Find the right role. Track every follow-up. Keep moving.</p></div><div class="schedule" id="syncState">◷ Daily job search · Around 8:00 AM IST<br><span style="opacity:.8">Local-only until sign-in</span></div></section>
 <section class="stats">
  <div class="stat"><div class="label">Matching openings saved</div><strong id="totalCount">0</strong><small>Jobs in your tracker</small></div>
  <div class="stat"><div class="label">Applications sent</div><strong id="appliedCount">0</strong><small>Applied and beyond</small></div>
@@ -38,7 +38,7 @@ dialog{border:0;border-radius:15px;padding:0;width:min(620px,calc(100% - 28px));
  <aside class="side-stack">
   <section class="panel"><div class="panel-head"><h3>Application pipeline</h3></div><div class="pipeline" id="pipeline"></div></section>
   <section class="panel"><div class="panel-head"><h3>Your search criteria</h3></div><div class="tags"><span class="tag">Java / Backend</span><span class="tag">Fresher · 0–1 yr</span><span class="tag">Chennai</span><span class="tag">Bengaluru</span><span class="tag">₹3.5 LPA+</span><span class="tag">Match 70%+</span><span class="tag">Last 24 hours</span></div><div class="hint" style="margin-top:13px"><b>Daily delivery</b><br>The existing ChatGPT job-search schedule sends the daily openings here in chat. Import that list to add it to this browser-based tracker. Automatic website syncing needs a connected database/API; this static page does not silently receive ChatGPT messages.</div></section>
-  <section class="panel"><div class="panel-head"><h3>Data & privacy</h3></div><div class="hint">Your tracker is saved in this browser using local storage. Export a JSON backup regularly. Data will not automatically sync between devices or browsers.</div><button class="btn" id="clearBtn" style="margin-top:12px;width:100%">Clear all tracker data</button></section>
+  <section class="panel"><div class="panel-head"><h3>Data & privacy</h3></div><div class="hint" id="privacyHint">Sign in to enable private cloud sync across your devices. Until then, jobs stay in this browser only. Export a JSON backup regularly.</div><button class="btn" id="clearBtn" style="margin-top:12px;width:100%">Clear all tracker data</button></section>
  </aside>
 </div>
 <div class="foot">JOB SEARCH DESK · Built for a focused Java/backend job search</div>
@@ -63,12 +63,12 @@ dialog{border:0;border-radius:15px;padding:0;width:min(620px,calc(100% - 28px));
 </form></dialog>
 <script>
 (function(){
-const KEY='job-search-desk-v1';
+const KEY='job-search-desk-v1';\nconst SUPABASE_URL='https://fzbdvhifwmqzrmdxqwnt.supabase.co';\nconst SUPABASE_KEY='sb_publishable_8BO_w4r42xONYJvUz-W9nA_Vhw_jREz';\nconst supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);\nlet currentUser=null, cloudReady=false, syncing=false;
 const STATUSES=['Saved','Applied','Assessment','Interview Scheduled','Interview Completed','Selected','Rejected','Withdrawn'];
 const $=id=>document.getElementById(id);
 let jobs=load();
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(jobs));render()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(jobs));render();if(currentUser&&cloudReady)syncCloud().catch(e=>console.error('Cloud sync failed',e))}\nfunction toCloud(j){return {user_id:currentUser.id,role:j.role,company:j.company,city:j.city||'',salary:j.salary||'',posted:j.posted||null,score:j.score===''||j.score==null?null:Number(j.score),status:j.status||'Saved',source:j.source||'',link:j.link||'',skills:Array.isArray(j.skills)?j.skills:String(j.skills||'').split(',').map(x=>x.trim()).filter(Boolean),notes:j.notes||''}}\nfunction fromCloud(r){return {id:r.id,role:r.role,company:r.company,city:r.city,salary:r.salary,posted:r.posted||'',score:r.score??'',status:r.status,source:r.source,link:r.link,skills:(r.skills||[]).join(', '),notes:r.notes,created:r.created_at}}\nasync function syncCloud(){if(syncing||!currentUser)return;syncing=true;try{const {data:remote,error}=await supabase.from('job_openings').select('*').order('created_at',{ascending:false});if(error)throw error;const remoteIds=new Set((remote||[]).map(x=>x.id));const localIds=new Set(jobs.map(x=>x.id));for(const j of jobs){const payload=toCloud(j);if(/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(j.id)){const {error:e}=await supabase.from('job_openings').update(payload).eq('id',j.id);if(e)throw e}else{const {data,error:e}=await supabase.from('job_openings').insert(payload).select().single();if(e){if(e.code!=='23505')throw e}else{j.id=data.id;localIds.add(data.id)}}}const stale=[...remoteIds].filter(id=>!localIds.has(id));if(stale.length){const {error:e}=await supabase.from('job_openings').delete().in('id',stale);if(e)throw e}localStorage.setItem(KEY,JSON.stringify(jobs));render();$('syncState').innerHTML='☁ Cloud sync enabled<br><span style="opacity:.8">Private account · '+jobs.length+' jobs</span>';$('privacyHint').textContent='Your jobs are stored in your private Supabase account and sync across devices when you sign in with the same email.'}finally{syncing=false}}\nasync function initAuth(){const {data:{session}}=await supabase.auth.getSession();if(session){currentUser=session.user;await loadCloud()}supabase.auth.onAuthStateChange(async(_event,session)=>{currentUser=session?.user||null;if(currentUser){await loadCloud()}else{cloudReady=false;$('authBtn').textContent='Sign in to sync';$('syncState').innerHTML='◷ Daily job search · Around 8:00 AM IST<br><span style=\"opacity:.8\">Local-only until sign-in</span>'}});$('authBtn').onclick=async()=>{if(currentUser){await supabase.auth.signOut();return}const email=prompt('Enter your email address. We will send you a secure sign-in link.');if(!email)return;const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)alert('Sign-in failed: '+error.message);else alert('Check your email and open the sign-in link on this device.')}}\nasync function loadCloud(){const {data,error}=await supabase.from('job_openings').select('*').order('created_at',{ascending:false});if(error){alert('Cloud database error: '+error.message);return}const cloud=(data||[]).map(fromCloud);const local=load();jobs=cloud;cloudReady=true;$('authBtn').textContent='Sign out';if(local.length){for(const j of local){if(!jobs.some(x=>x.role.toLowerCase()===j.role.toLowerCase()&&x.company.toLowerCase()===j.company.toLowerCase()&&x.city.toLowerCase()===j.city.toLowerCase()))jobs.push({...j,id:'local-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)})}}render();await syncCloud()}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dateVal(v){if(!v)return '';let d=new Date(v+'T00:00:00');return isNaN(d)?'':d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
 function options(){ $('status').innerHTML=STATUSES.map(s=>'<option>'+s+'</option>').join('');$('statusFilter').innerHTML='<option value="">All statuses</option>'+STATUSES.map(s=>'<option>'+s+'</option>').join('')}
