@@ -17,7 +17,7 @@ dialog{border:0;border-radius:15px;padding:0;width:min(620px,calc(100% - 28px));
 <header class="top">
  <div class="brand"><div class="mark">JD</div><div><h1>Job Search Desk</h1><p>Your personal job hunt, organised.</p></div></div>
  <div class="top-actions">
-  <button class="btn" id="importBtn">Import daily jobs</button><button class="btn" id="exportBtn">Export backup</button><button class="btn primary" id="addBtn">＋ Add job</button>
+  <button class="btn" id="importBtn">Import file</button><button class="btn" id="pasteBtn">Paste daily jobs</button><button class="btn" id="exportBtn">Export backup</button><button class="btn primary" id="addBtn">＋ Add job</button>
   <input type="file" id="fileInput" accept=".json,.csv,application/json,text/csv" hidden>
  </div>
 </header>
@@ -106,6 +106,7 @@ $('jobList').addEventListener('change',e=>{let id=e.target.dataset.status;if(id)
 $('jobList').addEventListener('click',e=>{let edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){let j=jobs.find(x=>x.id===edit);if(j)openForm(j)}if(del&&confirm('Delete this job from your tracker?')){jobs=jobs.filter(x=>x.id!==del);persist()}});
 $('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(jobs,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='job-search-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
 $('importBtn').onclick=()=>$('fileInput').click();
+$('pasteBtn').onclick=()=>{const raw=prompt('Paste the JSON array from your daily ChatGPT job report. Expected fields: role, company, city, salary, posted, score, status, source, link, skills, notes.');if(!raw)return;try{let parsed=JSON.parse(raw);if(!Array.isArray(parsed))parsed=parsed.jobs||parsed.openings||[];if(!Array.isArray(parsed))throw new Error('Expected a JSON array');addImported(parsed)}catch(err){alert('Invalid JSON. Paste the JSON array only, without Markdown code fences.')}};
 $('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let txt=await f.text(),data;if(f.name.toLowerCase().endsWith('.csv')){let lines=txt.split(/\r?\n/).filter(Boolean),heads=lines.shift().split(',').map(x=>x.trim().toLowerCase());data=lines.map(line=>{let vals=line.split(',');return Object.fromEntries(heads.map((h,i)=>[h,(vals[i]||'').trim().replace(/^"|"$/g,'')]))})}else{data=JSON.parse(txt);if(!Array.isArray(data))data=data.jobs||data.openings||[]}addImported(data)}catch(err){alert('Could not read that file. Import a JSON array or a CSV with headers such as role, company, city, salary, posted, score, source, link, skills.')}e.target.value=''};
 $('clearBtn').onclick=()=>{if(confirm('Permanently clear all jobs saved in this browser? Export a backup first if needed.')){jobs=[];persist()}};
 options();render();
