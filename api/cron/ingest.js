@@ -7,8 +7,8 @@ const SEARCH_TERMS = [
   "full stack developer"
 ];
 const CITIES = ["Chennai", "Bengaluru"];
-const MIN_SALARY = 350000;
-const MIN_SCORE = 60;
+const MIN_SALARY = 240000; // ₹20,000/month minimum
+const MIN_SCORE = 50;
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 function send(res, status, body) {
